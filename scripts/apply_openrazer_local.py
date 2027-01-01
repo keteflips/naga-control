@@ -20,8 +20,12 @@ from pathlib import Path
 from typing import Any, cast
 
 _VERSIONS = re.compile(r"v0\.6\.(?:[1-9][0-9]*)")
-_BASE_SOURCE = "6af8abdce9fae433e53ac187615263b43a54e525"
-_OLD_SOURCES = {"571c9ae3544e411dcdc9bab6a2780b1c66e4f5b3", _BASE_SOURCE}
+_BASE_SOURCE = "60d312d4511563016b2eede94bf1a5d50663cbc0"
+_OLD_SOURCES = {
+    "571c9ae3544e411dcdc9bab6a2780b1c66e4f5b3",
+    "6af8abdce9fae433e53ac187615263b43a54e525",
+    _BASE_SOURCE,
+}
 _STAGE_NAME = "stage_openrazer_local.py"
 _WORKSPACE_NAME = "openrazer-workspace"
 _PATH = "/usr/bin:/bin:/usr/sbin:/sbin"

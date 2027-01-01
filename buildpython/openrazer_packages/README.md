@@ -1,18 +1,19 @@
 # Pinned OpenRazer Arch Packages
 
 `pin.conf` is the canonical data-only pin for the Arch package build and its
-validation. The exact source is `Rainexn0b/openrazer` commit
-`6af8abdce9fae433e53ac187615263b43a54e525` on branch
-`naga-v3-pro-compat`, packaged as `3.12.1.pr2904.fix3-1`. The earlier
+validation. The exact source is the companion modified OpenRazer fork
+[`keteflips/openrazer`](https://github.com/keteflips/openrazer) commit
+`60d312d4511563016b2eede94bf1a5d50663cbc0` on branch `scroll-level-controls`, packaged as
+`3.12.1.pr2904.fix3-1`. This fork is based on the Naga V3 Pro compatibility
+baseline and adds controls the original OpenRazer does not expose, including
+five-level scroll acceleration strength and Smart Reel trigger sensitivity.
+Naga Control requires those extra Naga V3 Pro capabilities. The earlier
 `naga-v3-pro-compat-v1` tag identifies the prior fix2 baseline; it is not the
-source pin for this build. The branch was formerly `test-pr-2904-edualb`;
-renaming it does not change commit history. The full commit SHA is authoritative.
-Parsing rejects unknown/duplicate fields and shell expansion before any
-environment export; do not manually `source pin.conf`.
+source pin for this build. Earlier branches were named `naga-v3-pro-compat`
+and `test-pr-2904-edualb`; history is preserved in the fork. The full commit
+SHA is authoritative. Parsing rejects unknown/duplicate fields and shell
+expansion before any environment export; do not manually `source pin.conf`.
 
-This is the package-build/validation phase only. Coordinated installer-helper
-and native release-consumer updates are pending in a later wave; this pin change
-does not claim a complete install path, releasable package assets, or publication.
 The recipe checks the exact Git HEAD before the known Arch group-name transform.
 
 The recipe and helpers originated in the fork's `packaging/arch-canonical/`.

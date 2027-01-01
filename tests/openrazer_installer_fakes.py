@@ -14,7 +14,7 @@ from tests.installer_command_fakes import FAKE
 from tests.session_installer_fakes import FAKE_DBUS, FAKE_SLEEP
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = "6af8abdce9fae433e53ac187615263b43a54e525"
+PIN = "60d312d4511563016b2eede94bf1a5d50663cbc0"
 HISTORICAL_SOURCE = "571c9ae3544e411dcdc9bab6a2780b1c66e4f5b3"
 VERSION = "3.12.1.pr2904.fix3-1"
 TAG = "v0.6.0"
@@ -118,8 +118,8 @@ def harness(tmp_path: Path) -> InstallerHarness:
             )
     (remote / "openrazer-arch-packages.sha256").write_text("".join(rows))
     (remote / "pin.conf").write_text(
-        f'OPENRAZER_FORK_REPO="Rainexn0b/openrazer"\nOPENRAZER_COMMIT="{PIN}"\n'
-        'OPENRAZER_BRANCH="naga-v3-pro-compat"\n'
+        f'OPENRAZER_FORK_REPO="keteflips/openrazer"\nOPENRAZER_COMMIT="{PIN}"\n'
+        'OPENRAZER_BRANCH="scroll-level-controls"\n'
         'OPENRAZER_PKGVER="3.12.1.pr2904.fix3"\nOPENRAZER_PKGREL="1"\n'
     )
     state: dict[str, object] = {

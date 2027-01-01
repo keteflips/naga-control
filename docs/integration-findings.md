@@ -9,6 +9,15 @@ separately.
 
 ## OpenRazer Baseline
 
+This Naga Control fork depends on the companion modified OpenRazer fork
+[`keteflips/openrazer`](https://github.com/keteflips/openrazer), branch
+`scroll-level-controls`, commit
+`60d312d4511563016b2eede94bf1a5d50663cbc0`. It is based on the Naga V3 Pro
+compatibility work below and adds Naga V3 Pro controls the original OpenRazer
+does not expose: five-level scroll acceleration strength and Smart Reel trigger
+sensitivity (plus the D-Bus/Python surface Naga Control uses to read and apply
+them). Naga Control requires these capabilities.
+
 Naga V3 Pro support is not in OpenRazer master or a released OpenRazer version.
 It is currently proposed by open, unmerged
 [PR #2904](https://github.com/openrazer/openrazer/pull/2904) at commit
@@ -18,13 +27,13 @@ The inspected host runs a local `3.12.1.pr2904.fix1` build derived from that
 commit. Its fixes add retry/readiness and shutdown behavior not represented by
 the daemon's reported version, which remains `3.12.1`.
 
-The current host baseline is `3.12.1.pr2904.fix2-1` at fork commit
-`26b0eeb5ed70d638fa3528851adcd5e58369a7f5` (branch
+The earlier Naga V3 Pro compatibility baseline is `3.12.1.pr2904.fix2-1` at
+fork commit `26b0eeb5ed70d638fa3528851adcd5e58369a7f5` (branch
 `naga-v3-pro-compat`, tag `naga-v3-pro-compat-v1`), which adds probe/mouse-activity
 lifetime fixes over the PR head `7a6d39784cfc22c07205a8e43f5f64cf03399710`.
-This is the revision
-pinned in `buildpython/openrazer_packages/pin.conf` for optional CI-built Arch
-release assets; older release tags may lack them. Earlier complete
+The active `scroll-level-controls` fork build starts from the later fix3
+baseline and adds the Naga V3 Pro scroll level controls noted above.
+Earlier complete
 hardware validation used the custom `naga-v3-pro-legacy` branch (then named
 `add-razer-naga-v3-pro-support`) at
 known-good commit `2416bfebf0175db6aae519a450f55fe9eba255e9`, packaged as
@@ -34,14 +43,15 @@ The fork branches were renamed on 2026-10-10 without changing their history:
 
 | Current branch | Former name | Role |
 | --- | --- | --- |
-| [`naga-v3-pro-compat`](https://github.com/Rainexn0b/openrazer/tree/naga-v3-pro-compat) | `test-pr-2904-edualb` | Active Naga Control compatibility baseline |
-| [`naga-v3-pro-legacy`](https://github.com/Rainexn0b/openrazer/tree/naga-v3-pro-legacy) | `add-razer-naga-v3-pro-support` | Earlier custom baseline and historical validation |
+| [`naga-v3-pro-compat`](https://github.com/keteflips/openrazer/tree/naga-v3-pro-compat) | `test-pr-2904-edualb` | Naga V3 Pro compatibility baseline |
+| [`scroll-level-controls`](https://github.com/keteflips/openrazer/tree/scroll-level-controls) | — | Active companion fork; adds scroll acceleration and Smart Reel level controls |
+| [`naga-v3-pro-legacy`](https://github.com/keteflips/openrazer/tree/naga-v3-pro-legacy) | `add-razer-naga-v3-pro-support` | Earlier custom baseline and historical validation |
 
 The annotated OpenRazer source tag
-[`naga-v3-pro-compat-v1`](https://github.com/Rainexn0b/openrazer/tree/naga-v3-pro-compat-v1)
-identifies the current full commit above; it is not a Naga Control application
-release or an upstream OpenRazer release. Branch tips may advance, so builds
-remain pinned by full SHA. Package versions and hardware acceptance are unchanged.
+[`naga-v3-pro-compat-v1`](https://github.com/keteflips/openrazer/tree/naga-v3-pro-compat-v1)
+identifies the earlier fix2 compatibility commit above; it is not a Naga
+Control application release or an upstream OpenRazer release. Branch tips may
+advance, so builds remain pinned by full SHA.
 
 Using a custom OpenRazer baseline is intentional for this project. Therefore:
 
@@ -411,8 +421,8 @@ The project udev rule:
 
 ## Sources
 
-- [Naga V3 Pro support tracker](https://github.com/Rainexn0b/openrazer/blob/c92d148a5a3bcba50d855dcc06c375307439c4d0/docs/naga-v3-pro-support.md)
-- [Naga V3 Pro upstream branch testing](https://github.com/Rainexn0b/openrazer/blob/c92d148a5a3bcba50d855dcc06c375307439c4d0/docs/naga-v3-pro-upstream-branch-testing-2026-09-12.md)
+- [Naga V3 Pro support tracker](https://github.com/keteflips/openrazer/blob/c92d148a5a3bcba50d855dcc06c375307439c4d0/docs/naga-v3-pro-support.md)
+- [Naga V3 Pro upstream branch testing](https://github.com/keteflips/openrazer/blob/c92d148a5a3bcba50d855dcc06c375307439c4d0/docs/naga-v3-pro-upstream-branch-testing-2026-09-12.md)
 - [OpenRazer PR #2904](https://github.com/openrazer/openrazer/pull/2904)
 - [OpenRazer PR device classes](https://github.com/openrazer/openrazer/blob/7a6d39784cfc22c07205a8e43f5f64cf03399710/daemon/openrazer_daemon/hardware/mouse.py)
 - [OpenRazer PR scroll API](https://github.com/openrazer/openrazer/blob/7a6d39784cfc22c07205a8e43f5f64cf03399710/daemon/openrazer_daemon/dbus_services/dbus_methods/mouse_scroll_wheel.py)

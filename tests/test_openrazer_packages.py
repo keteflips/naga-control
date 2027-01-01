@@ -20,9 +20,9 @@ RECIPE = ROOT / "buildpython/openrazer_packages"
 def test_pin_exact_authorized_baseline_and_safe_export(tmp_path: Path) -> None:
     pin = read_pin(PIN_PATH)
     assert pin == {
-        "OPENRAZER_FORK_REPO": "Rainexn0b/openrazer",
-        "OPENRAZER_COMMIT": "6af8abdce9fae433e53ac187615263b43a54e525",
-        "OPENRAZER_BRANCH": "naga-v3-pro-compat",
+        "OPENRAZER_FORK_REPO": "keteflips/openrazer",
+        "OPENRAZER_COMMIT": "60d312d4511563016b2eede94bf1a5d50663cbc0",
+        "OPENRAZER_BRANCH": "scroll-level-controls",
         "OPENRAZER_PKGVER": "3.12.1.pr2904.fix3",
         "OPENRAZER_PKGREL": "1",
     }

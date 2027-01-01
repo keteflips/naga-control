@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Legacy native OpenRazer builder from the companion modified fork
+# keteflips/openrazer; active Naga V3 Pro support uses scroll-level-controls.
 
 # Standalone native OpenRazer setup helper with local builds. No hardware access.
 set -euo pipefail
@@ -6,7 +8,7 @@ umask 077
 HOME="${HOME%/}"
 
 REPO="Rainexn0b/naga-control"
-OPENRAZER_REPO="Rainexn0b/openrazer"
+OPENRAZER_REPO="keteflips/openrazer"
 OPENRAZER_COMMIT="26b0eeb5ed70d638fa3528851adcd5e58369a7f5"
 PACKAGE_VERSION="3.12.1.pr2904.fix2-1"
 ROLES=(openrazer-driver-dkms-local openrazer-daemon-local python-openrazer-local)
@@ -748,11 +750,11 @@ for line in path.read_text(encoding="ascii").splitlines():
     pin[k] = v
 if set(pin) != set(fields):
     raise SystemExit(1)
-if pin["OPENRAZER_FORK_REPO"] != "Rainexn0b/openrazer":
+if pin["OPENRAZER_FORK_REPO"] != "keteflips/openrazer":
     raise SystemExit(1)
 if pin["OPENRAZER_COMMIT"] != "26b0eeb5ed70d638fa3528851adcd5e58369a7f5":
     raise SystemExit(1)
-if pin["OPENRAZER_BRANCH"] not in ("naga-v3-pro-compat", "test-pr-2904-edualb"):
+if pin["OPENRAZER_BRANCH"] not in ("naga-v3-pro-compat", "test-pr-2904-edualb", "scroll-level-controls"):
     raise SystemExit(1)
 if pin["OPENRAZER_PKGVER"] != "3.12.1.pr2904.fix2" or pin["OPENRAZER_PKGREL"] != "1":
     raise SystemExit(1)

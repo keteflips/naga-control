@@ -6,15 +6,20 @@ modules, start daemons, or claim hardware support.
 
 ## Pinned source
 
-- Naga Control v0.6.3: pass `--pin buildpython/openrazer_packages/pin.conf`
-  for `Rainexn0b/openrazer` commit
-  `6af8abdce9fae433e53ac187615263b43a54e525`, packaged as
-  `3.12.1.pr2904.fix3-1`. See the [Ubuntu build instructions](../../docs/release-notes.md#required-openrazer).
+- Naga Control v0.6.4: pass `--pin buildpython/openrazer_packages/pin.conf`
+  for the companion modified fork
+  [`keteflips/openrazer`](https://github.com/keteflips/openrazer), branch
+  `scroll-level-controls`, commit `60d312d4511563016b2eede94bf1a5d50663cbc0`, packaged as
+  `3.12.1.pr2904.fix3-1`. This fork adds Naga V3 Pro functions the original
+  OpenRazer does not have, including five-level scroll acceleration strength
+  and Smart Reel trigger sensitivity; Naga Control requires them. See the
+  [Ubuntu build instructions](../../docs/release-notes.md#required-openrazer).
 - The legacy native helper still defaults to commit
   `26b0eeb5ed70d638fa3528851adcd5e58369a7f5`, packaged as
-  `3.12.1.pr2904.fix2-1`.
-- Branch labels `test-pr-2904-edualb` and `naga-v3-pro-compat` are aliases;
-  the full commit SHA is authoritative, never a moving tip.
+  `3.12.1.pr2904.fix2-1`, retained from the compatibility fork history.
+- Branch labels `test-pr-2904-edualb` and `naga-v3-pro-compat` identify the
+  historical compatibility branches; `scroll-level-controls` is the active
+  companion-fork branch. The full commit SHA is authoritative, never a moving tip.
 - The same three local role names as the Arch cohort are produced:
   `openrazer-driver-dkms-local`, `openrazer-daemon-local`,
   `python-openrazer-local`.

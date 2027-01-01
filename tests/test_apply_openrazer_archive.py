@@ -54,9 +54,9 @@ def test_default_archive_reader_uses_private_environment_and_package_cwd(
         directory.mkdir(mode=0o700)
 
     base = {
-        "OPENRAZER_FORK_REPO": "Rainexn0b/openrazer",
+        "OPENRAZER_FORK_REPO": "keteflips/openrazer",
         "OPENRAZER_COMMIT": apply._BASE_SOURCE,
-        "OPENRAZER_BRANCH": "naga-v3-pro-compat",
+        "OPENRAZER_BRANCH": "scroll-level-controls",
         "OPENRAZER_PKGVER": "3.12.1.pr2904.fix3",
         "OPENRAZER_PKGREL": "1",
     }

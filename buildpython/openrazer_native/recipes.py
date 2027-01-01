@@ -10,15 +10,22 @@ LOCAL_ROLES: tuple[str, ...] = (
     "python-openrazer-local",
 )
 
-EXPECTED_REPO = "Rainexn0b/openrazer"
+# Companion modified fork; adds Naga V3 Pro controls missing from the original
+# OpenRazer fork.
+EXPECTED_REPO = "keteflips/openrazer"
 # Keep the old helper's default pin, and allow an explicit matching fix3
 # build. A package version alone cannot identify the underlying source.
 SOURCE_VERSIONS = {
     "26b0eeb5ed70d638fa3528851adcd5e58369a7f5": "3.12.1.pr2904.fix2",
     "6af8abdce9fae433e53ac187615263b43a54e525": "3.12.1.pr2904.fix3",
+    "60d312d4511563016b2eede94bf1a5d50663cbc0": "3.12.1.pr2904.fix3",
 }
 EXPECTED_PKGREL = "1"
-ALLOWED_BRANCHES: tuple[str, ...] = ("test-pr-2904-edualb", "naga-v3-pro-compat")
+ALLOWED_BRANCHES: tuple[str, ...] = (
+    "test-pr-2904-edualb",
+    "naga-v3-pro-compat",
+    "scroll-level-controls",
+)
 
 SIDECAR_NAME = "openrazer-native-packages.sha256"
 MANIFEST_NAME = "native-build.json"

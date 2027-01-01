@@ -71,7 +71,7 @@ publication status. The generated release body is the matching
 
 The CI package-build baseline is commit
 `6af8abdce9fae433e53ac187615263b43a54e525` from fork
-`Rainexn0b/openrazer`, branch `naga-v3-pro-compat`. This is not a claim that
+`keteflips/openrazer`, branch `naga-v3-pro-compat`. This is not a claim that
 the branch head at a later install is identical to the CI baseline. With
 explicit opt-in on an eligible host, the installer resolves the exact current
 branch commit at install time and checks it against that baseline and any
@@ -187,7 +187,7 @@ checkout installer notes below are not retroactive to already published tags.
 
 - Requires the custom OpenRazer baseline at
   `26b0eeb5ed70d638fa3528851adcd5e58369a7f5`
-  (fork `Rainexn0b/openrazer`, branch `naga-v3-pro-compat`,
+  (fork `keteflips/openrazer`, branch `naga-v3-pro-compat`,
   `3.12.1.pr2904.fix2-1`); only `1532:00E7`/`1532:00E8` one transport at a
   time; do not run the GUI or service as root. See the matching changelog
   section for the full prerequisite and limitation list.
@@ -243,7 +243,7 @@ current publication status.
 
 - Requires the custom OpenRazer baseline at
   `26b0eeb5ed70d638fa3528851adcd5e58369a7f5`
-  (fork `Rainexn0b/openrazer`, branch `naga-v3-pro-compat`,
+  (fork `keteflips/openrazer`, branch `naga-v3-pro-compat`,
   `3.12.1.pr2904.fix2-1`); only `1532:00E7`/`1532:00E8` one transport at a
   time; do not run the GUI or service as root. See the matching changelog
   section for the full prerequisite and limitation list.
@@ -422,14 +422,23 @@ before upgrading; a partial opt-in transaction leaves Naga stopped.
 
 ## Required OpenRazer
 
-**v0.6.3:** The Naga V3 Pro must be visible to OpenRazer on the same desktop
+**Companion modified OpenRazer fork:** Use
+[keteflips/openrazer](https://github.com/keteflips/openrazer), branch
+`scroll-level-controls`, commit
+`60d312d4511563016b2eede94bf1a5d50663cbc0` (`3.12.1.pr2904.fix3-1`), rather than upstream OpenRazer or the
+original compatibility fork. The original does not expose every Naga V3 Pro
+control this Naga Control fork needs; this companion fork adds five-level
+scroll acceleration strength and Smart Reel trigger sensitivity on top of the
+Naga V3 Pro compatibility baseline. Naga Control requires those capabilities.
+
+**v0.6.4:** The Naga V3 Pro must be visible to OpenRazer on the same desktop
 session bus. `lsusb` can see a receiver without the driver or daemon recognizing
 the mouse. Use a compatible driver, daemon, Python client and udev rules from
-one build. The CI baseline is `Rainexn0b/openrazer` at
-`6af8abdce9fae433e53ac187615263b43a54e525` (`3.12.1.pr2904.fix3-1`).
-Check the source stamps: different commits have used that package version.
-Upstream [PR #2904](https://github.com/openrazer/openrazer/pull/2904) was
-still open on 2026-12-28.
+one build. The source pin is `keteflips/openrazer` at
+`60d312d4511563016b2eede94bf1a5d50663cbc0` (`3.12.1.pr2904.fix3-1`). Check the source stamps: different
+commits have used that package version. Upstream
+[PR #2904](https://github.com/openrazer/openrazer/pull/2904) was still open on
+2026-12-28.
 
 **Arch/CachyOS with user systemd:** The [optional local build](#optional-local-openrazer-build)
 resolves the current compatible fork commit at install time. It can differ
@@ -451,7 +460,7 @@ as your desktop user from the checkout root:
   source_dir=$(mktemp -d)
   output=$(mktemp -d)
   git -C "$source_dir" init
-  git -C "$source_dir" fetch --depth=1 https://github.com/Rainexn0b/openrazer.git 6af8abdce9fae433e53ac187615263b43a54e525
+  git -C "$source_dir" fetch --depth=1 https://github.com/keteflips/openrazer.git 60d312d4511563016b2eede94bf1a5d50663cbc0
   git -C "$source_dir" checkout --detach FETCH_HEAD
   /usr/bin/python3 -B -m buildpython.openrazer_native --family debian \
     --pin buildpython/openrazer_packages/pin.conf --source "$source_dir" --output "$output"
@@ -484,7 +493,7 @@ Earlier v0.5.x candidate documentation below records the then-current custom
 baseline at commit
 `26b0eeb5ed70d638fa3528851adcd5e58369a7f5` (fork branch
 `naga-v3-pro-compat`, source tag
-[`naga-v3-pro-compat-v1`](https://github.com/Rainexn0b/openrazer/tree/naga-v3-pro-compat-v1)),
+[`naga-v3-pro-compat-v1`](https://github.com/keteflips/openrazer/tree/naga-v3-pro-compat-v1)),
 packaged as `3.12.1.pr2904.fix2-1`. No released
 upstream OpenRazer minimum replaces this baseline. The kernel module, daemon,
 Python client, udev rules, and metadata must come from a compatible build; a
@@ -782,17 +791,17 @@ set** only after its released capabilities and recovery behavior for `00E7` and
 
 ### Other distributions: manual matching-source native build
 
-For v0.6.3, use the [Ubuntu instructions](#required-openrazer) above for
+For this fork, use the [Ubuntu instructions](#required-openrazer) above for
 Debian-family packages. For other distributions, including Fedora and openSUSE,
-start with the same fix3 source.
+start with the same companion-fork fix3 source.
 Obtain your distribution's OpenRazer source-package recipe and adapt **all**
 components to the same immutable source. Start with this concrete source and
 unprivileged staging route (not a root installation command):
 
 ```bash
-git clone https://github.com/Rainexn0b/openrazer.git openrazer-naga-pinned
+git clone https://github.com/keteflips/openrazer.git openrazer-naga-pinned
 cd openrazer-naga-pinned
-git checkout --detach 6af8abdce9fae433e53ac187615263b43a54e525
+git checkout --detach 60d312d4511563016b2eede94bf1a5d50663cbc0
 git rev-parse HEAD   # must equal the SHA above
 stage="$PWD/package-stage"
 mkdir -p "$stage"

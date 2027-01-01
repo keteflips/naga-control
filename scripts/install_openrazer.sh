@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 
 # Optional experimental Arch/pacman prerequisite installer. No hardware access.
+# Uses the modified OpenRazer fork (keteflips/openrazer) with extra
+# Naga V3 Pro controls not present in the original OpenRazer fork.
 set -euo pipefail
 umask 077
 HOME="${HOME%/}"
 
 REPO="Rainexn0b/naga-control"
 VERSION="${NAGA_CONTROL_VERSION:-}"
-SOURCE_COMMIT="6af8abdce9fae433e53ac187615263b43a54e525"
+SOURCE_COMMIT="60d312d4511563016b2eede94bf1a5d50663cbc0"
 PACKAGE_VERSION="3.12.1.pr2904.fix3-1"
 PACKAGES=(openrazer-driver-dkms-local openrazer-daemon-local python-openrazer-local)
 INSTALL=0
@@ -206,8 +208,8 @@ mode, directory = sys.argv[1:]
 root = pathlib.Path(directory)
 roles = ("openrazer-driver-dkms-local", "openrazer-daemon-local", "python-openrazer-local")
 expected = {
-    "OPENRAZER_FORK_REPO": "Rainexn0b/openrazer",
-    "OPENRAZER_COMMIT": "6af8abdce9fae433e53ac187615263b43a54e525",
+    "OPENRAZER_FORK_REPO": "keteflips/openrazer",
+    "OPENRAZER_COMMIT": "60d312d4511563016b2eede94bf1a5d50663cbc0",
     "OPENRAZER_PKGVER": "3.12.1.pr2904.fix3",
     "OPENRAZER_PKGREL": "1",
 }

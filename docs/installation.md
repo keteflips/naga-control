@@ -5,7 +5,12 @@ prerequisite failures and recovery procedures, see
 [Troubleshooting](troubleshooting.md#installer-prerequisites) and
 [upgrades and recovery](troubleshooting.md#installer-upgrades-and-rollback).
 For the required backend revision, see
-[required OpenRazer](release-notes.md#required-openrazer).
+[required OpenRazer](release-notes.md#required-openrazer). This fork requires
+the companion modified OpenRazer fork
+[`keteflips/openrazer`](https://github.com/keteflips/openrazer), branch
+`scroll-level-controls`, because it adds Naga V3 Pro controls missing from the
+original OpenRazer (including five-level scroll acceleration and Smart Reel
+sensitivity).
 
 ## Install and update
 

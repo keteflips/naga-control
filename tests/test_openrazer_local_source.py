@@ -11,11 +11,11 @@ import pytest
 from buildpython.openrazer_packages import local_source
 from buildpython.openrazer_packages.pin import read_pin
 
-BASELINE = "6af8abdce9fae433e53ac187615263b43a54e525"
+BASELINE = "60d312d4511563016b2eede94bf1a5d50663cbc0"
 ONE_COMMIT_BASE = "26b0eeb5ed70d638fa3528851adcd5e58369a7f5"
 LEGACY = "571c9ae3544e411dcdc9bab6a2780b1c66e4f5b3"
 NEWER = "a" * 40
-BRANCH_URL = "https://api.github.com/repos/Rainexn0b/openrazer/git/ref/heads/naga-v3-pro-compat"
+BRANCH_URL = "https://api.github.com/repos/keteflips/openrazer/git/ref/heads/scroll-level-controls"
 
 
 @dataclass
@@ -46,7 +46,7 @@ class FakeCurl:
 
 def branch_ref(sha: str) -> dict[str, object]:
     return {
-        "ref": "refs/heads/naga-v3-pro-compat",
+        "ref": "refs/heads/scroll-level-controls",
         "object": {"type": "commit", "sha": sha},
     }
 
@@ -83,7 +83,7 @@ def request_urls(runner: FakeCurl) -> list[str]:
 
 def compare_url(base: str, target: str) -> str:
     return (
-        f"https://api.github.com/repos/Rainexn0b/openrazer/compare/"
+        f"https://api.github.com/repos/keteflips/openrazer/compare/"
         f"{base}...{target}?per_page=1&page=2"
     )
 
@@ -197,12 +197,12 @@ def test_invalid_installed_stamp_fails_before_any_query(
             "unexpected",
         ),
         (
-            {"ref": "refs/heads/naga-v3-pro-compat", "object": {"type": "tag", "sha": NEWER}},
+            {"ref": "refs/heads/scroll-level-controls", "object": {"type": "tag", "sha": NEWER}},
             "commit",
         ),
         (
             {
-                "ref": "refs/heads/naga-v3-pro-compat",
+                "ref": "refs/heads/scroll-level-controls",
                 "object": {"type": "commit", "sha": "A" * 40},
             },
             "invalid branch target SHA",

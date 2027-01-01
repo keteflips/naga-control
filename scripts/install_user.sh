@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Verified, serialized desktop-user AppImage installation. No hardware probes.
 # NAGA_SESSION_HELPER_REQUIRED
+# The optional OpenRazer prerequisites come from the companion modified fork
+# keteflips/openrazer (branch scroll-level-controls), which adds Naga V3 Pro
+# controls missing from the original OpenRazer fork.
 set -euo pipefail
 umask 077
 HOME="${HOME%/}"
@@ -776,7 +779,7 @@ prepare_local_candidate() {
       ;;
   esac
   case "$LOCAL_COHORT_STATUS:$LOCAL_COHORT_COMMIT" in
-    managed:571c9ae3544e411dcdc9bab6a2780b1c66e4f5b3|managed:6af8abdce9fae433e53ac187615263b43a54e525)
+    managed:571c9ae3544e411dcdc9bab6a2780b1c66e4f5b3|managed:6af8abdce9fae433e53ac187615263b43a54e525|managed:60d312d4511563016b2eede94bf1a5d50663cbc0)
       LOCAL_INSTALLED_COMMIT="$LOCAL_COHORT_COMMIT"
       ;;
   esac
@@ -2291,7 +2294,7 @@ else
     if [ "$OFFER_STATUS" = "arch-absent" ]; then
       if [ -t 0 ]; then
         log "OpenRazer backend absent: no installed packages or host imports detected"
-        log "Experimental Arch setup offers pinned cohort 3.12.1.pr2904.fix3-1 from 6af8abdce9fae433e53ac187615263b43a54e525 (sudo pacman -U, separate group consent, reboot/re-login required)"
+        log "Experimental Arch setup offers pinned cohort 3.12.1.pr2904.fix3-1 from 60d312d4511563016b2eede94bf1a5d50663cbc0 (keteflips/openrazer, sudo pacman -U, separate group consent, reboot/re-login required)"
         answer=""
         read -r -p "Install experimental pinned OpenRazer 3.12.1.pr2904.fix3-1 via sudo pacman -U (driver/daemon/client) with separate openrazer group consent and reboot/re-login required? [y/N] " answer || true
         case "$answer" in
@@ -2317,7 +2320,7 @@ else
     elif [ "$OFFER_STATUS" = "native-absent" ]; then
       if [ -t 0 ]; then
         log "OpenRazer backend absent: no installed packages or host imports detected"
-        log "Experimental $OFFER_NATIVE_FAMILY native setup builds pinned cohort 3.12.1.pr2904.fix2-1 from 26b0eeb5ed70d638fa3528851adcd5e58369a7f5 locally (consented build tools/active-kernel headers/stock OS repos + 3 local native packages, separate prerequisite/group consent, reboot/re-login required)"
+        log "Experimental $OFFER_NATIVE_FAMILY native setup builds pinned cohort 3.12.1.pr2904.fix2-1 from 26b0eeb5ed70d638fa3528851adcd5e58369a7f5 (keteflips/openrazer) locally (consented build tools/active-kernel headers/stock OS repos + 3 local native packages, separate prerequisite/group consent, reboot/re-login required)"
         answer=""
         read -r -p "Build locally and install the native cohort (managers keep their prompts) with separate prerequisite/group consent and reboot/re-login required? [y/N] " answer || true
         case "$answer" in

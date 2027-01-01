@@ -20,8 +20,11 @@ installing or upgrading.
 
 ### Changed
 
-- The Naga V3 Pro backend now requires the companion modified OpenRazer fork's
-  scroll acceleration and Smart Reel level capabilities.
+- The Naga V3 Pro backend now requires the companion modified OpenRazer fork
+  (`keteflips/openrazer`, branch `scroll-level-controls`) and its scroll
+  acceleration and Smart Reel level capabilities. OpenRazer pins, installer
+  messages, helper comments, and installation docs now point to that fork and
+  explain that it provides Naga V3 Pro functions the original OpenRazer lacks.
 
 ### Fixed
 
@@ -69,7 +72,7 @@ releases. Select **Quit** in the tray and release held buttons first.
   transport at a time. Dock pairing and Bluetooth are not supported.
   Do not run the GUI or service as root.
 - [OpenRazer is a separate prerequisite](docs/release-notes.md#required-openrazer).
-  The CI baseline is `Rainexn0b/openrazer` branch `naga-v3-pro-compat`,
+  The CI baseline is `keteflips/openrazer` branch `naga-v3-pro-compat`,
   commit `6af8abdce9fae433e53ac187615263b43a54e525`. Arch packages
   `3.12.1.pr2904.fix3-1` are not attached to this app-only release.
   The local build resolves the compatible branch at install time. Other
@@ -103,7 +106,7 @@ publication status. Stable and the published v0.6.0/v0.6.1 releases are unchange
   assets and behavior remain unchanged. Its managed backend path is explicitly
   opt-in on exact Arch/CachyOS identities with pacman and the systemd user
   manager. The `6af8abdce9fae433e53ac187615263b43a54e525` CI baseline is from
-  `Rainexn0b/openrazer`, branch `naga-v3-pro-compat`; Arch packages
+  `keteflips/openrazer`, branch `naga-v3-pro-compat`; Arch packages
   `3.12.1.pr2904.fix3-1` are not attached to this app-only release.
 - Only Naga V3 Pro wired `1532:00E7` or HyperSpeed `1532:00E8`, one transport
   at a time, is supported. Do not run the GUI or service as root. Dock pairing
@@ -129,7 +132,7 @@ publication status.
   Arch, Arch Linux, and CachyOS identities with the systemd user manager; the
   session-manager route remains app-only with a manual backend. The CI baseline
   is `6af8abdce9fae433e53ac187615263b43a54e525` from fork
-  `Rainexn0b/openrazer`, branch `naga-v3-pro-compat`; Arch packages
+  `keteflips/openrazer`, branch `naga-v3-pro-compat`; Arch packages
   `3.12.1.pr2904.fix3-1` are not attached to this app-only release. The exact
   current branch head is resolved at install and need not equal the CI baseline.
 - App-only and unverified-image messages are shortened; app-only status still
@@ -176,7 +179,7 @@ v0.6.x is an opt-in prerelease train; v0.7.0 is the next planned stable release.
 
 - The explicitly opt-in Arch/pacman OpenRazer cohort is pinned to commit
   `6af8abdce9fae433e53ac187615263b43a54e525` from fork
-  `Rainexn0b/openrazer`, branch `naga-v3-pro-compat`, package version
+  `keteflips/openrazer`, branch `naga-v3-pro-compat`, package version
   `3.12.1.pr2904.fix3-1`. The full SHA, not the package version string,
   identifies this source: a different source revision has also used the same
   fix3 version label. Do not substitute its packages or treat the version
@@ -266,7 +269,7 @@ current publication status.
 
 ### Known Limitations
 
-- Requires the custom OpenRazer baseline at `26b0eeb5ed70d638fa3528851adcd5e58369a7f5` (fork `Rainexn0b/openrazer`, branch `naga-v3-pro-compat`, Arch packages `3.12.1.pr2904.fix2-1` attached to this release); no released upstream minimum replaces it. Use compatible kernel module, daemon, Python client, udev rules, and metadata. The temporary Arch prerequisite bridge is explicitly opt-in; source pinning is not an indefinite security freeze.
+- Requires the custom OpenRazer baseline at `26b0eeb5ed70d638fa3528851adcd5e58369a7f5` (fork `keteflips/openrazer`, branch `naga-v3-pro-compat`, Arch packages `3.12.1.pr2904.fix2-1` attached to this release); no released upstream minimum replaces it. Use compatible kernel module, daemon, Python client, udev rules, and metadata. The temporary Arch prerequisite bridge is explicitly opt-in; source pinning is not an indefinite security freeze.
 - Only Razer Naga V3 Pro wired `1532:00E7` and HyperSpeed `1532:00E8` are supported, one transport at a time. Bluetooth and other devices are excluded.
 - Do not run the GUI or service as root.
 - Session mode is experimental source-only, pending portable artifact checks and attended Devuan validation; no verified Devuan or general non-systemd claim is made. It needs a live session D-Bus shared with the GUI and OpenRazer, unchanged FUSE2/x86_64, verified seat ACLs, and manual matching OpenRazer with no automatic backend offer. There is no root SysV init or bootstrap service start, no crash-restart guarantee, and install success is not physical readiness.
@@ -431,7 +434,7 @@ and limits.
 
 ### Known Limitations
 
-- Requires the custom OpenRazer baseline at `26b0eeb5ed70d638fa3528851adcd5e58369a7f5` (fork `Rainexn0b/openrazer`, branch `naga-v3-pro-compat`, Arch packages `3.12.1.pr2904.fix2-1` attached to this release); no released upstream minimum replaces it. Use compatible kernel module, daemon, Python client, udev rules, and metadata. The temporary Arch prerequisite bridge is explicitly opt-in; source pinning is not an indefinite security freeze.
+- Requires the custom OpenRazer baseline at `26b0eeb5ed70d638fa3528851adcd5e58369a7f5` (fork `keteflips/openrazer`, branch `naga-v3-pro-compat`, Arch packages `3.12.1.pr2904.fix2-1` attached to this release); no released upstream minimum replaces it. Use compatible kernel module, daemon, Python client, udev rules, and metadata. The temporary Arch prerequisite bridge is explicitly opt-in; source pinning is not an indefinite security freeze.
 - Only Razer Naga V3 Pro wired `1532:00E7` and HyperSpeed `1532:00E8` are supported, one transport at a time. Bluetooth and other devices are excluded.
 - Do not run the GUI or service as root.
 - Firmware/driver mode handoff stays UI-gated: held-output ordering, natural
@@ -609,7 +612,7 @@ button key handling and mapping artwork clarity, and release-pipeline safety.
 
 - Requires the custom OpenRazer baseline at
   `26b0eeb5ed70d638fa3528851adcd5e58369a7f5`
-  (fork `Rainexn0b/openrazer`, branch `test-pr-2904-edualb`, Arch packages
+  (fork `keteflips/openrazer`, branch `test-pr-2904-edualb`, Arch packages
   `3.12.1.pr2904.fix2-1` attached to this release); no released upstream
   minimum replaces it. Use compatible kernel module, daemon, Python client,
   udev rules, and metadata. The temporary Arch prerequisite bridge is

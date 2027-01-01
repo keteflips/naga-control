@@ -5,6 +5,11 @@
 v0.6.3 installs the app separately from OpenRazer. Only eligible Arch/CachyOS
 hosts with user systemd can opt into a local build during installation. For
 Ubuntu and other distributions see [manual backend setup](release-notes.md#required-openrazer).
+This Naga Control fork needs the companion modified fork
+[`keteflips/openrazer`](https://github.com/keteflips/openrazer), branch
+`scroll-level-controls`, which adds Naga V3 Pro controls the original OpenRazer
+does not expose (such as five-level scroll acceleration and Smart Reel
+sensitivity).
 `NAGA_CONTROL_INSTALL_OPENRAZER=1` explicitly requests setup; `=0` skips it
 even with `--install-openrazer`. Leave it unset for normal interactive offers.
 

@@ -18,7 +18,11 @@ ROLES = ("openrazer-driver-dkms-local", "openrazer-daemon-local", "python-openra
 MODULES = ("razerkbd", "razermouse", "razerkraken", "razeraccessory")
 PACKAGE_VERSION = "3.12.1.pr2904.fix3-1"
 OLD_SOURCES = frozenset(
-    ("571c9ae3544e411dcdc9bab6a2780b1c66e4f5b3", "6af8abdce9fae433e53ac187615263b43a54e525")
+    (
+        "571c9ae3544e411dcdc9bab6a2780b1c66e4f5b3",
+        "6af8abdce9fae433e53ac187615263b43a54e525",
+        "60d312d4511563016b2eede94bf1a5d50663cbc0",
+    )
 )
 PATH = "/usr/bin:/bin:/usr/sbin:/sbin"
 STAMP_ROOT = Path("/usr/share/doc")
@@ -186,7 +190,7 @@ def package_set(
     archive_reader: Any,
 ) -> tuple[tuple[Path, ...], dict[str, str]]:
     base = pin_module.read_pin(code / "buildpython/openrazer_packages/pin.conf")
-    pin_ok = base["OPENRAZER_FORK_REPO"] == "Rainexn0b/openrazer" and base["OPENRAZER_COMMIT"] == "6af8abdce9fae433e53ac187615263b43a54e525" and base["OPENRAZER_PKGVER"] + "-" + base["OPENRAZER_PKGREL"] == PACKAGE_VERSION  # fmt: skip
+    pin_ok = base["OPENRAZER_FORK_REPO"] == "keteflips/openrazer" and base["OPENRAZER_COMMIT"] == "60d312d4511563016b2eede94bf1a5d50663cbc0" and base["OPENRAZER_PKGVER"] + "-" + base["OPENRAZER_PKGREL"] == PACKAGE_VERSION  # fmt: skip
     _need(pin_ok, "staged package pin is not the authorized local cohort")
     pin = dict(base)
     pin["OPENRAZER_COMMIT"] = source

@@ -120,7 +120,7 @@ def test_offer_yes_with_real_helper_stages_cohort(tmp_path: Path) -> None:
     assert "reboot/re-login" in result.stdout
     assert (
         "Experimental Arch setup offers pinned cohort "
-        "3.12.1.pr2904.fix3-1 from 6af8abdce9fae433e53ac187615263b43a54e525"
+        "3.12.1.pr2904.fix3-1 from 60d312d4511563016b2eede94bf1a5d50663cbc0"
     ) in result.stdout
     assert not any("--now" in c for c in commands)
     transaction = next(c for c in commands if c[:2] == ["sudo", "pacman"])

@@ -49,9 +49,9 @@ class FakeCurl:
         files = {name: b"# staged release fixture\n" for name in REQUIRED}
         files["buildpython/__init__.py"] = b'"""Staged fixture package."""\n'
         files["buildpython/openrazer_packages/pin.conf"] = (
-            'OPENRAZER_FORK_REPO="Rainexn0b/openrazer"\n'
+            'OPENRAZER_FORK_REPO="keteflips/openrazer"\n'
             f'OPENRAZER_COMMIT="{SOURCE_COMMIT}"\n'
-            'OPENRAZER_BRANCH="naga-v3-pro-compat"\n'
+            'OPENRAZER_BRANCH="scroll-level-controls"\n'
             'OPENRAZER_PKGVER="3.12.1.pr2904.fix3"\n'
             'OPENRAZER_PKGREL="1"\n'
         ).encode()

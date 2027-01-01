@@ -64,7 +64,7 @@ def test_prepared_prerequisite_matches_asset_profile(
     if version == "0.6.1":
         assert "CI exercised the exact OpenRazer package-build baseline" in notes
         assert "not an exact SHA requirement for every app-only install" in notes
-        assert "resolves and verifies the current `naga-v3-pro-compat` commit" in notes
+        assert "resolves and verifies the current `scroll-level-controls` commit" in notes
 
 
 @pytest.mark.parametrize(

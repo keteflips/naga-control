@@ -13,8 +13,17 @@ others too. Bug reports, feedback, and contributions are welcome.
 
 Hardware support in this fork requires the companion modified OpenRazer fork:
 [keteflips/openrazer](https://github.com/keteflips/openrazer), branch
-`scroll-level-controls`. It adds the scroll acceleration and Smart Reel level
-controls used by this version.
+`scroll-level-controls`.
+
+### Why a separate OpenRazer fork?
+
+The original OpenRazer project (and the original Naga V3 Pro compatibility
+baseline) does not expose every Naga V3 Pro control this version uses. This
+companion fork is based on that compatibility work and adds Naga V3 Pro
+functions the original does not have-most notably five-level scroll
+acceleration strength and Smart Reel trigger sensitivity. Naga Control depends
+on those extra capabilities so these settings can be saved, applied, and
+reported back from the mouse.
 
 ![Settings tab with DPI stages, polling rate, scroll behavior, and lighting](assets/screenshots/Settings.png)
 
@@ -54,10 +63,12 @@ status checks, no `systemctl`/`busctl` required). See
 The AppImage targets the Ubuntu 22.04/glibc 2.35 floor on x86_64; this is a
 build floor, not certification of every distribution.
 
-Hardware use additionally needs a compatible custom OpenRazer kernel module,
-daemon, and host Python client installed separately; the bundled runtime does
-not include the backend. See
-[required OpenRazer](docs/release-notes.md#required-openrazer).
+Hardware use additionally needs the companion modified OpenRazer kernel module,
+daemon, and host Python client installed separately from
+[keteflips/openrazer](https://github.com/keteflips/openrazer) (branch
+`scroll-level-controls`); the bundled runtime does not include the backend. See
+[required OpenRazer](docs/release-notes.md#required-openrazer) for installation
+steps and why this fork is required.
 
 ### Recommended: Stable release
 

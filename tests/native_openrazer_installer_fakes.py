@@ -86,15 +86,15 @@ def _write_code_tar(path: Path) -> None:
         "buildpython/openrazer_native/__main__.py": b"# fake entry\n",
         "buildpython/openrazer_native/build.py": b"# fake builder\n",
         "buildpython/openrazer_native/pin.conf": (
-            'OPENRAZER_FORK_REPO="Rainexn0b/openrazer"\n'
+            'OPENRAZER_FORK_REPO="keteflips/openrazer"\n'
             f'OPENRAZER_COMMIT="{PIN}"\n'
             'OPENRAZER_BRANCH="naga-v3-pro-compat"\n'
             'OPENRAZER_PKGVER="3.12.1.pr2904.fix2"\nOPENRAZER_PKGREL="1"\n'
         ).encode(),
         "buildpython/openrazer_packages/pin.py": b"# fake pin\n",
         "buildpython/openrazer_packages/pin.conf": (
-            b'OPENRAZER_FORK_REPO="Rainexn0b/openrazer"\n'
-            b'OPENRAZER_COMMIT="6af8abdce9fae433e53ac187615263b43a54e525"\n'
+            b'OPENRAZER_FORK_REPO="keteflips/openrazer"\n'
+            b'OPENRAZER_COMMIT="60d312d4511563016b2eede94bf1a5d50663cbc0"\n'
             b'OPENRAZER_BRANCH="naga-v3-pro-compat"\n'
             b'OPENRAZER_PKGVER="3.12.1.pr2904.fix3"\nOPENRAZER_PKGREL="1"\n'
         ),

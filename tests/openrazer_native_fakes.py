@@ -9,7 +9,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 PIN: dict[str, str] = {
-    "OPENRAZER_FORK_REPO": "Rainexn0b/openrazer",
+    "OPENRAZER_FORK_REPO": "keteflips/openrazer",
     "OPENRAZER_COMMIT": "26b0eeb5ed70d638fa3528851adcd5e58369a7f5",
     "OPENRAZER_BRANCH": "naga-v3-pro-compat",
     "OPENRAZER_PKGVER": "3.12.1.pr2904.fix2",
@@ -17,7 +17,7 @@ PIN: dict[str, str] = {
 }
 
 PIN_TEXT = """# Pinned OpenRazer baseline.
-OPENRAZER_FORK_REPO="Rainexn0b/openrazer"
+OPENRAZER_FORK_REPO="keteflips/openrazer"
 OPENRAZER_COMMIT="26b0eeb5ed70d638fa3528851adcd5e58369a7f5"
 OPENRAZER_BRANCH="naga-v3-pro-compat"
 OPENRAZER_PKGVER="3.12.1.pr2904.fix2"

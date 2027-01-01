@@ -107,13 +107,13 @@ def test_pin_is_validated_data_never_executed(tmp_path: Path, problem: str) -> N
     if problem == "wrong-sha":
         text = text.replace(PIN, "a" * 40)
     elif problem == "wrong-repo":
-        text = text.replace("Rainexn0b/openrazer", "other/openrazer")
+        text = text.replace("keteflips/openrazer", "other/openrazer")
     elif problem == "execution":
         text += 'sudo echo "should never execute"\n'
     elif problem == "duplicate":
         text += 'OPENRAZER_PKGREL="1"\n'
     elif problem == "missing-branch":
-        text = text.replace('OPENRAZER_BRANCH="naga-v3-pro-compat"\n', "")
+        text = text.replace('OPENRAZER_BRANCH="scroll-level-controls"\n', "")
     else:
         text = text.replace('OPENRAZER_PKGREL="1"\n', "")
     pin.write_text(text)

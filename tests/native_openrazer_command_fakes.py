@@ -65,7 +65,7 @@ elif name == "curl":
             bad = dict(members)
             for key in list(bad):
                 if key.endswith("/pin.conf"):
-                    bad[key] = b'OPENRAZER_FORK_REPO="Rainexn0b/openrazer"\nOPENRAZER_COMMIT="' + b"b" * 40 + b'"\nOPENRAZER_BRANCH="naga-v3-pro-compat"\nOPENRAZER_PKGVER="3.12.1.pr2904.fix2"\nOPENRAZER_PKGREL="1"\n'
+                    bad[key] = b'OPENRAZER_FORK_REPO="keteflips/openrazer"\nOPENRAZER_COMMIT="' + b"b" * 40 + b'"\nOPENRAZER_BRANCH="naga-v3-pro-compat"\nOPENRAZER_PKGVER="3.12.1.pr2904.fix2"\nOPENRAZER_PKGREL="1"\n'
             with tarfile.open(target, "w:gz") as tar:
                 for arcname, data in bad.items():
                     info = tarfile.TarInfo(arcname)
@@ -143,7 +143,7 @@ elif name == "git":
     if len(stripped) >= 2 and stripped[0] == "init":
         Path(stripped[-1]).mkdir(parents=True, exist_ok=True)
     elif len(stripped) >= 5 and stripped[0] == "-C" and stripped[2:4] == ["remote", "add"]:
-        if "https://github.com/Rainexn0b/openrazer.git" not in stripped:
+        if "https://github.com/keteflips/openrazer.git" not in stripped:
             raise AssertionError(args)
     elif len(stripped) >= 5 and stripped[0] == "-C" and stripped[2] == "fetch":
         if state.get("git_dead_branch"):

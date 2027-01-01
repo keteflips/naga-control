@@ -11,8 +11,10 @@ from typing import cast
 
 from .pin import read_pin
 
-_REPO = "Rainexn0b/openrazer"
-_BRANCH = "naga-v3-pro-compat"
+# Companion modified OpenRazer fork: adds Naga V3 Pro controls the original
+# OpenRazer does not expose (scroll acceleration and Smart Reel levels).
+_REPO = "keteflips/openrazer"
+_BRANCH = "scroll-level-controls"
 _API_ROOT = f"https://api.github.com/repos/{_REPO}"
 _PIN_PATH = Path(__file__).with_name("pin.conf")
 _SYSTEM_PATH = "/usr/bin:/bin:/usr/sbin:/sbin"
