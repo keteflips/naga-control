@@ -251,7 +251,7 @@ def test_publisher_uploads_only_the_appimage_pair_for_v061(tmp_path: Path) -> No
         project,
         assets,
         notes,
-        "Rainexn0b/naga-control",
+        "keteflips/naga-control",
         event="push",
         call=fake,
     )
@@ -278,7 +278,7 @@ def test_app_only_public_reruns_are_immutable(tmp_path: Path, divergence: str) -
             project,
             assets,
             notes,
-            "Rainexn0b/naga-control",
+            "keteflips/naga-control",
             event="push",
             call=fake,
         )
@@ -300,7 +300,7 @@ def test_identical_app_only_public_rerun_is_verified_noop(tmp_path: Path) -> Non
         project,
         assets,
         notes,
-        "Rainexn0b/naga-control",
+        "keteflips/naga-control",
         event="push",
         call=fake,
     )

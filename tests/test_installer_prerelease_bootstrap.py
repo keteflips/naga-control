@@ -10,9 +10,9 @@ import pytest
 from tests.openrazer_installer_fakes import ROOT, InstallerHarness, harness
 
 TAG = "v0.6.1-rc1+build.2"
-API_URL = "https://api.github.com/repos/Rainexn0b/naga-control/releases?per_page=100"
+API_URL = "https://api.github.com/repos/keteflips/naga-control/releases?per_page=100"
 README_COMMAND = (
-    "curl -fsSL https://raw.githubusercontent.com/Rainexn0b/naga-control/main/install.sh "
+    "curl -fsSL https://raw.githubusercontent.com/keteflips/naga-control/main/install.sh "
     "-o install.sh && bash install.sh --prerelease"
 )
 
@@ -84,11 +84,11 @@ def test_readme_prerelease_command_selects_latest_and_uses_tagged_bootstrap(
 
     assert result.returncode == 0, result.stderr
     urls = command_urls(commands)
-    assert urls[0] == "https://raw.githubusercontent.com/Rainexn0b/naga-control/main/install.sh"
+    assert urls[0] == "https://raw.githubusercontent.com/keteflips/naga-control/main/install.sh"
     assert API_URL in urls
-    assert f"https://raw.githubusercontent.com/Rainexn0b/naga-control/{TAG}/install.sh" in urls
+    assert f"https://raw.githubusercontent.com/keteflips/naga-control/{TAG}/install.sh" in urls
     assert (
-        f"https://raw.githubusercontent.com/Rainexn0b/naga-control/{TAG}/scripts/install_user.sh"
+        f"https://raw.githubusercontent.com/keteflips/naga-control/{TAG}/scripts/install_user.sh"
         in urls
     )
     assert not any("/main/scripts/" in url for url in urls)

@@ -7,7 +7,8 @@ set -euo pipefail
 umask 077
 HOME="${HOME%/}"
 
-REPO="Rainexn0b/naga-control"
+# Autonomous fork: fetch app release assets/pins from this fork.
+REPO="keteflips/naga-control"
 VERSION="${NAGA_CONTROL_VERSION:-}"
 SOURCE_COMMIT="60d312d4511563016b2eede94bf1a5d50663cbc0"
 PACKAGE_VERSION="3.12.1.pr2904.fix3-1"

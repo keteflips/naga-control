@@ -25,6 +25,11 @@ installing or upgrading.
   acceleration and Smart Reel level capabilities. OpenRazer pins, installer
   messages, helper comments, and installation docs now point to that fork and
   explain that it provides Naga V3 Pro functions the original OpenRazer lacks.
+- This fork's own installers, release checks, documentation links, and helper
+  downloads now point to `keteflips/naga-control` instead of the original
+  author's repository, since the fork is autonomous and carries features that
+  the original does not provide. The original repository link remains only as
+  attribution.
 
 ### Fixed
 
@@ -84,7 +89,7 @@ releases. Select **Quit** in the tray and release held buttons first.
 ## [0.6.2] - 2026-12-06
 
 This opt-in testing prerelease addresses the v0.6.1 Clang-DKMS install failure.
-See [GitHub releases](https://github.com/Rainexn0b/naga-control/releases) for
+See [GitHub releases](https://github.com/keteflips/naga-control/releases) for
 publication status. Stable and the published v0.6.0/v0.6.1 releases are unchanged.
 
 ### Fixed
@@ -120,7 +125,7 @@ publication status. Stable and the published v0.6.0/v0.6.1 releases are unchange
 ## [0.6.1] - 2026-12-06
 
 This is an opt-in testing prerelease. See
-[GitHub releases](https://github.com/Rainexn0b/naga-control/releases) for
+[GitHub releases](https://github.com/keteflips/naga-control/releases) for
 publication status.
 
 ### Changed
@@ -221,7 +226,7 @@ validation; no portable artifact, Devuan install, or hardware certification is
 claimed. It needs a matching new build/release; older published AppImages such
 as v0.5.1 lack the session integration. See
 [non-systemd sessions](docs/non-systemd.md) and
-[GitHub releases](https://github.com/Rainexn0b/naga-control/releases) for
+[GitHub releases](https://github.com/keteflips/naga-control/releases) for
 current publication status.
 
 ### Added
@@ -783,7 +788,7 @@ checks with pre-release support.
 
 ## [0.2.0] - 2026-09-29
 
-[Published as v0.2.0](https://github.com/Rainexn0b/naga-control/releases/tag/v0.2.0).
+[Published as v0.2.0](https://github.com/keteflips/naga-control/releases/tag/v0.2.0).
 Carries the cumulative functionality and fixes published in 0.1.4.
 
 ### Added
@@ -814,7 +819,7 @@ Carries the cumulative functionality and fixes published in 0.1.4.
 
 ## [0.1.4] - 2026-09-28
 
-[Published as v0.1.4](https://github.com/Rainexn0b/naga-control/releases/tag/v0.1.4).
+[Published as v0.1.4](https://github.com/keteflips/naga-control/releases/tag/v0.1.4).
 First published release; includes the cumulative work previously labeled
 0.1.0 through 0.1.3, which were not separately published releases.
 

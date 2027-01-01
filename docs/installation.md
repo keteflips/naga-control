@@ -12,12 +12,19 @@ the companion modified OpenRazer fork
 original OpenRazer (including five-level scroll acceleration and Smart Reel
 sensitivity).
 
+This fork is also autonomous: its install/update URLs, release checks, and
+helper downloads point to `keteflips/naga-control` and `keteflips/openrazer`
+instead of the original author's repositories. Those repositories carry the
+extra features this fork depends on, so fetching from the original would give
+users incompatible versions; links to the original project are kept only for
+attribution.
+
 ## Install and update
 
 Download the installer to a file, then run it. Do not pipe it into bash:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Rainexn0b/naga-control/main/install.sh -o install.sh && bash install.sh
+curl -fsSL https://raw.githubusercontent.com/keteflips/naga-control/main/install.sh -o install.sh && bash install.sh
 ```
 
 Rerun the same command to update. With no `--version`, the installer
@@ -29,7 +36,7 @@ default.
 To resolve the latest published prerelease instead, pass `--prerelease`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Rainexn0b/naga-control/main/install.sh -o install.sh && bash install.sh --prerelease
+curl -fsSL https://raw.githubusercontent.com/keteflips/naga-control/main/install.sh -o install.sh && bash install.sh --prerelease
 ```
 
 This prerelease-only path requires `curl` and Python 3's standard library. It
@@ -48,7 +55,7 @@ the explicit tags below.
 
 To upgrade from v0.6.0, v0.6.1 or v0.6.2, select **Quit** in the tray
 and use the stable command above without `--prerelease`. Check the
-[published releases](https://github.com/Rainexn0b/naga-control/releases)
+[published releases](https://github.com/keteflips/naga-control/releases)
 before pinning a tag. A previous testing release can still be the newest
 prerelease even after a newer stable build ships.
 
@@ -58,7 +65,7 @@ For a reproducible install, download the outer bootstrap from the same
 published tag, then pin both the bootstrap and the artifact:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Rainexn0b/naga-control/<tag>/install.sh -o install.sh && bash install.sh --ref <tag> --version <tag>
+curl -fsSL https://raw.githubusercontent.com/keteflips/naga-control/<tag>/install.sh -o install.sh && bash install.sh --ref <tag> --version <tag>
 ```
 
 Flags alone do not pin the bootstrap: running with `--ref <tag>
@@ -196,7 +203,7 @@ release; release branding or `ID_LIKE` alone never selects a package.
 The approved portable build target is Ubuntu 22.04 (glibc 2.35) on x86_64.
 Dated validation evidence is tracked in the
 [portability tracker](distro-portability-plan.md); see
-[GitHub releases](https://github.com/Rainexn0b/naga-control/releases) for
+[GitHub releases](https://github.com/keteflips/naga-control/releases) for
 current publication status. Scope is bundled runtime imports, offscreen
 QApplication, CLI `--help`, and temporary integration payload only; no full
 install, upgrade, remove, FUSE, user units, D-Bus, sudo, udev, desktop,
@@ -241,7 +248,7 @@ session branch needs only generic coreutils plus `mktemp`/`mv` and
 execution:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Rainexn0b/naga-control/main/uninstall.sh -o uninstall.sh && bash uninstall.sh
+curl -fsSL https://raw.githubusercontent.com/keteflips/naga-control/main/uninstall.sh -o uninstall.sh && bash uninstall.sh
 ```
 
 From a checkout:

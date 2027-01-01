@@ -182,7 +182,7 @@ def test_missing_helper_still_fetched_from_selected_release_with_dkms(
     ]
     assert (
         urls[-1]
-        == f"https://raw.githubusercontent.com/Rainexn0b/naga-control/{TAG}/scripts/install_openrazer.sh"
+        == f"https://raw.githubusercontent.com/keteflips/naga-control/{TAG}/scripts/install_openrazer.sh"
     )
     assert ["sudo", "pacman", "-S", "--needed", "dkms"] in commands
     assert_private_cleanup(fake)

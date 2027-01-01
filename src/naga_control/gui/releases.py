@@ -11,8 +11,9 @@ from urllib.parse import quote
 
 from packaging.version import InvalidVersion, Version
 
-_API_URL = "https://api.github.com/repos/Rainexn0b/naga-control/releases"
-_RELEASE_URL = "https://github.com/Rainexn0b/naga-control/releases/tag/"
+# Updates belong to this fork, which has features not present in the original project.
+_API_URL = "https://api.github.com/repos/keteflips/naga-control/releases"
+_RELEASE_URL = "https://github.com/keteflips/naga-control/releases/tag/"
 _MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 _PAGE_SIZE = 100
 _MAX_PAGES = 3

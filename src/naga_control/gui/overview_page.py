@@ -10,10 +10,10 @@ from naga_control.gui.profile_mode_view import DEVICE_MODE_HELP, device_mode_vie
 from naga_control.gui.worker import Runner
 
 _OPENRAZER_GUIDE = (
-    "https://github.com/Rainexn0b/naga-control/blob/main/docs/release-notes.md#required-openrazer"
+    "https://github.com/keteflips/naga-control/blob/main/docs/release-notes.md#required-openrazer"
 )
 _DISCOVERY_GUIDE = (
-    "https://github.com/Rainexn0b/naga-control/blob/main/docs/troubleshooting.md"
+    "https://github.com/keteflips/naga-control/blob/main/docs/troubleshooting.md"
     "#usb-detected-but-no-openrazer-match"
 )
 _SETUP_HELP = (

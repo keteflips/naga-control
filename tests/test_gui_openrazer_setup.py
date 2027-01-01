@@ -119,7 +119,7 @@ def test_guide_button_only_opens_documentation(
     page.openrazer_guide_button.click()
     opener.assert_called_once_with(
         QUrl(
-            "https://github.com/Rainexn0b/naga-control/blob/main/docs/release-notes.md#required-openrazer"
+            "https://github.com/keteflips/naga-control/blob/main/docs/release-notes.md#required-openrazer"
         )
     )
     assert not client.applied
@@ -157,7 +157,7 @@ def test_usb_match_failure_explains_mode_error_and_links_only_to_diagnostics(
     page.openrazer_guide_button.click()
     opener.assert_called_once_with(
         QUrl(
-            "https://github.com/Rainexn0b/naga-control/blob/main/docs/troubleshooting.md"
+            "https://github.com/keteflips/naga-control/blob/main/docs/troubleshooting.md"
             "#usb-detected-but-no-openrazer-match"
         )
     )

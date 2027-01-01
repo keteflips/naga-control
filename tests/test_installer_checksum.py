@@ -164,7 +164,7 @@ def test_valid_release_hash_matches_downloaded_bytes_and_exact_tag(tmp_path: Pat
     expected = hashlib.sha256((fake.remote / ASSET).read_bytes()).hexdigest()
     assert hashlib.sha256(installed_image(fake).read_bytes()).hexdigest() == expected
     assert [c[-1] for c in commands if c[0] == "curl" and "/releases/download/" in c[-1]] == [
-        f"https://github.com/Rainexn0b/naga-control/releases/download/{TAG}/{ASSET}.sha256",
-        f"https://github.com/Rainexn0b/naga-control/releases/download/{TAG}/{ASSET}",
+        f"https://github.com/keteflips/naga-control/releases/download/{TAG}/{ASSET}.sha256",
+        f"https://github.com/keteflips/naga-control/releases/download/{TAG}/{ASSET}",
     ]
     assert_private_cleanup(fake)

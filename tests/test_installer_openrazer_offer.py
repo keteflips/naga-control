@@ -129,11 +129,11 @@ def test_offer_yes_with_real_helper_stages_cohort(tmp_path: Path) -> None:
     assert all("3.12.1.pr2904.fix3-1" in name for name in transaction[3:])
     urls = [argument for command in commands if command[0] == "curl" for argument in command]
     assert (
-        f"https://raw.githubusercontent.com/Rainexn0b/naga-control/{TAG}/"
+        f"https://raw.githubusercontent.com/keteflips/naga-control/{TAG}/"
         "buildpython/openrazer_packages/pin.conf"
     ) in urls
     assert (
-        f"https://github.com/Rainexn0b/naga-control/releases/download/{TAG}/"
+        f"https://github.com/keteflips/naga-control/releases/download/{TAG}/"
         "openrazer-arch-packages.sha256"
     ) in urls
     preflight = next(

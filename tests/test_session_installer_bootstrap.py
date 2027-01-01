@@ -32,7 +32,7 @@ def test_bootstrap_fetches_same_ref_helper(tmp_path: Path) -> None:
     assert result.returncode == 0, result.stderr
     urls = [i for c in commands if c[0] == "curl" for i in c if "https:" in i]
     assert (
-        "https://raw.githubusercontent.com/Rainexn0b/naga-control/new-ref/scripts/session_service.sh"
+        "https://raw.githubusercontent.com/keteflips/naga-control/new-ref/scripts/session_service.sh"
         in urls
     )
     assert (fake.root / "home" / MARKER).read_text() == "session\n"

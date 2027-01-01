@@ -15,6 +15,16 @@ Hardware support in this fork requires the companion modified OpenRazer fork:
 [keteflips/openrazer](https://github.com/keteflips/openrazer), branch
 `scroll-level-controls`.
 
+### Autonomous repositories
+
+This fork is self-contained: its install/update commands, release checks,
+documentation links, and helper downloads point to `keteflips/naga-control` and
+the companion `keteflips/openrazer` fork, not to the original author's
+repositories. That is intentional: this fork carries extra features and depends
+on the modified OpenRazer fork for Naga V3 Pro controls that the original does
+not provide. The link to the original Naga Control repository above is kept
+only as attribution.
+
 ### Why a separate OpenRazer fork?
 
 The original OpenRazer project (and the original Naga V3 Pro compatibility
@@ -75,7 +85,7 @@ steps and why this fork is required.
 Download the installer to a file, then run it. Do not pipe it into bash:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Rainexn0b/naga-control/main/install.sh -o install.sh && bash install.sh
+curl -fsSL https://raw.githubusercontent.com/keteflips/naga-control/main/install.sh -o install.sh && bash install.sh
 ```
 
 This installs the latest published stable AppImage. Rerun it to update.
@@ -87,7 +97,7 @@ select an older version.
 Use the same downloaded dispatcher with `--prerelease`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Rainexn0b/naga-control/main/install.sh -o install.sh && bash install.sh --prerelease
+curl -fsSL https://raw.githubusercontent.com/keteflips/naga-control/main/install.sh -o install.sh && bash install.sh --prerelease
 ```
 
 Prerelease selection requires `curl` and Python 3 (stdlib only; no `jq`).
@@ -107,7 +117,7 @@ source and app version. Environment overrides `NAGA_CONTROL_BOOTSTRAP_REF` and
 `NAGA_CONTROL_VERSION` cannot split that selection. To pin a stable release
 or prerelease to an exact tag, see the [installation guide](docs/installation.md).
 Review the selected tag's
-[release notes](docs/release-notes.md) and [GitHub release](https://github.com/Rainexn0b/naga-control/releases)
+[release notes](docs/release-notes.md) and [GitHub release](https://github.com/keteflips/naga-control/releases)
 before installing.
 
 OpenRazer installation is separate and requires consent. In v0.6.3, eligible
@@ -187,7 +197,7 @@ see [Back, Forward and wheel tilt](docs/navigation-and-wheel-tilt.md).
 Quit the GUI and release held controls first, then:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Rainexn0b/naga-control/main/uninstall.sh -o uninstall.sh && bash uninstall.sh
+curl -fsSL https://raw.githubusercontent.com/keteflips/naga-control/main/uninstall.sh -o uninstall.sh && bash uninstall.sh
 ```
 
 Profiles stay unless `--purge-config` is passed; OpenRazer packages, group

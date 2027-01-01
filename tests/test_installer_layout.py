@@ -8,7 +8,7 @@ import pytest
 from tests.installer_app_fakes import ASSET, app_harness, mutations, stamp
 from tests.openrazer_installer_fakes import InstallerHarness
 
-REPO_URL = "https://raw.githubusercontent.com/Rainexn0b/naga-control"
+REPO_URL = "https://raw.githubusercontent.com/keteflips/naga-control"
 
 
 def _run_installer(
@@ -71,7 +71,7 @@ def test_downloaded_installer_uses_same_tag_paths(
     assert ["systemctl", "--user", "enable", "--now", "naga-control.service"] in commands
     assert any(command[0] == ASSET for command in commands)
     downloads = [c[-1] for c in commands if c[0] == "curl" and "/releases/download/" in c[-1]]
-    base = f"https://github.com/Rainexn0b/naga-control/releases/download/{tag}"
+    base = f"https://github.com/keteflips/naga-control/releases/download/{tag}"
     assert downloads == [f"{base}/{ASSET}.sha256", f"{base}/{ASSET}"]
 
 

@@ -137,7 +137,7 @@ class FakeGh:
     def __call__(self, command: list[str]) -> str:
         self.commands.append(command)
         if command[0] == "release":
-            assert command[-2:] == ["--repo", "Rainexn0b/naga-control"]
+            assert command[-2:] == ["--repo", "keteflips/naga-control"]
             command = command[:-2]
         if command[:3] == ["api", "--paginate", "--slurp"]:
             return self._listing()

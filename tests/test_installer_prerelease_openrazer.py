@@ -184,8 +184,8 @@ def test_cachyos_offer_build_preflight_stop_apply_then_app(tmp_path: Path) -> No
     assert all(commands.index(event) < stop for event in events[:3])
     assert preflight < stop < apply < app
     assert _helper_urls(commands) == [
-        f"https://raw.githubusercontent.com/Rainexn0b/naga-control/refs/tags/{TAG}/scripts/stage_openrazer_local.py",
-        f"https://raw.githubusercontent.com/Rainexn0b/naga-control/refs/tags/{TAG}/scripts/apply_openrazer_local.py",
+        f"https://raw.githubusercontent.com/keteflips/naga-control/refs/tags/{TAG}/scripts/stage_openrazer_local.py",
+        f"https://raw.githubusercontent.com/keteflips/naga-control/refs/tags/{TAG}/scripts/apply_openrazer_local.py",
     ]
     assert installed_image(fake).read_bytes() != previous
     assert ["systemctl", "--user", "enable", "naga-control.service"] in commands

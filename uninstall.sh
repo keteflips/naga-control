@@ -7,7 +7,8 @@
 
 set -euo pipefail
 
-REPO_OWNER="${NAGA_CONTROL_REPO_OWNER:-Rainexn0b}"
+# Autonomous fork: default uninstall/helper sources point to keteflips/naga-control.
+REPO_OWNER="${NAGA_CONTROL_REPO_OWNER:-keteflips}"
 REPO_NAME="${NAGA_CONTROL_REPO_NAME:-naga-control}"
 BOOTSTRAP_REF="${NAGA_CONTROL_BOOTSTRAP_REF:-main}"
 

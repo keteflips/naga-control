@@ -127,7 +127,7 @@ def pin_repository_links(notes: str, tag: str) -> str:
             (
                 "https",
                 "github.com",
-                f"/Rainexn0b/naga-control/blob/{quote(tag, safe='')}/{quote(path, safe='/%')}",
+                f"/keteflips/naga-control/blob/{quote(tag, safe='')}/{quote(path, safe='/%')}",
                 target.query,
                 target.fragment,
             )

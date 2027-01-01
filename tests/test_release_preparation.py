@@ -331,7 +331,7 @@ def test_repository_links_are_pinned_to_requested_tag(
     )
     release.main(arguments(tmp_path, tag))
     notes = (tmp_path / "notes.md").read_text()
-    base = f"https://github.com/Rainexn0b/naga-control/blob/{quoted_tag}"
+    base = f"https://github.com/keteflips/naga-control/blob/{quoted_tag}"
     assert f"[Hardware]({base}/docs/hardware-validation.md)" in notes
     assert f'[Install]({base}/README.md#install "Installation")' in notes
     assert f"[Overview](<{base}/docs/architecture.md>)" in notes

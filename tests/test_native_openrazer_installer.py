@@ -167,8 +167,8 @@ def test_local_checkout_uses_native_pin_not_arch_pin(tmp_path: Path) -> None:
     assert pin_path.endswith("/buildpython/openrazer_native/pin.conf")
     assert "openrazer_packages/pin.conf" not in pin_path
     assert not any(
-        "api.github.com/repos/Rainexn0b/naga-control" in arg
-        or "codeload.github.com/Rainexn0b/naga-control" in arg
+        "api.github.com/repos/keteflips/naga-control" in arg
+        or "codeload.github.com/keteflips/naga-control" in arg
         for command in commands
         for arg in command
     )

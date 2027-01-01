@@ -69,7 +69,7 @@ Accepted package evidence:
   live at 8469ce7; prior e67aac4 published normal and native setup and
   remote UI 1b344b1 preserved by merge 0822dff are in that tree.
 - Source CI passed Python 3.12:
-  https://github.com/Rainexn0b/naga-control/actions/runs/38137624027
+  https://github.com/keteflips/naga-control/actions/runs/38137624027
 - Local independent checks: ruff, ruff format, pyright, compile,
   bash syntax, shellcheck, pytest with 4057 passed, 2
   coverage-skipped, 5 hardware-deselected.

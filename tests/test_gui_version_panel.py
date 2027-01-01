@@ -221,7 +221,7 @@ def test_release_notes_open_only_the_canonical_url_on_click(
     browser.assert_not_called()
     previous = panel.status_label.text()
     panel.release_button.click()
-    url = "https://github.com/Rainexn0b/naga-control/releases/tag/v0.4.0%2Blocal"
+    url = "https://github.com/keteflips/naga-control/releases/tag/v0.4.0%2Blocal"
     browser.assert_called_once_with(QUrl(url))
     assert panel.status_label.text() == (
         previous if opened else "Could not open a browser. Release notes: " + url

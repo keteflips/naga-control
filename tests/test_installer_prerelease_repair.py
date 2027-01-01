@@ -185,7 +185,7 @@ def test_missing_probe_consent_builds_preflights_stops_then_applies(tmp_path: Pa
         if arg.startswith("https://") and "apply_openrazer_local.py" in arg
     ]
     assert helper_urls == [
-        f"https://raw.githubusercontent.com/Rainexn0b/naga-control/refs/tags/{TAG}/scripts/apply_openrazer_local.py"
+        f"https://raw.githubusercontent.com/keteflips/naga-control/refs/tags/{TAG}/scripts/apply_openrazer_local.py"
     ]
     assert installed_image(fake).read_bytes() != previous
     assert_private_cleanup(fake)

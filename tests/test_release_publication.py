@@ -38,7 +38,7 @@ def publish(
 ) -> str:
     project, directory, notes = prepared
     return publisher.publish(
-        tag, project, directory, notes, "Rainexn0b/naga-control", event=event, call=call
+        tag, project, directory, notes, "keteflips/naga-control", event=event, call=call
     )
 
 
@@ -214,9 +214,9 @@ def test_draft_resolution_uses_release_id_not_tag_endpoint(
 def test_fake_tag_endpoint_404_and_unknown_id_rejected() -> None:
     fake = FakeGh("v0.4.0", True)
     with pytest.raises(subprocess.CalledProcessError):
-        fake(["api", "repos/Rainexn0b/naga-control/releases/tags/v0.4.0"])
+        fake(["api", "repos/keteflips/naga-control/releases/tags/v0.4.0"])
     with pytest.raises(subprocess.CalledProcessError):
-        fake(["api", "repos/Rainexn0b/naga-control/releases/999999999"])
+        fake(["api", "repos/keteflips/naga-control/releases/999999999"])
 
 
 @pytest.mark.parametrize("bad", ["missing", "bool", "str", "zero", "negative", "wrongtag"])

@@ -65,7 +65,7 @@ def test_release_is_frozen() -> None:
         "v0.4.0",
         Version("0.4.0"),
         False,
-        "https://github.com/Rainexn0b/naga-control/releases/tag/v0.4.0",
+        "https://github.com/keteflips/naga-control/releases/tag/v0.4.0",
     )
     with pytest.raises(FrozenInstanceError):
         release.__setattr__("tag", "v99")
@@ -92,7 +92,7 @@ def test_prerelease_classification(tag: str, flag: bool, expected: bool) -> None
 
 def test_canonical_url_ignores_untrusted_html_url_and_encodes_tag() -> None:
     release = parse_releases([entry("v0.4.0+local")])[0]
-    assert release.url == "https://github.com/Rainexn0b/naga-control/releases/tag/v0.4.0%2Blocal"
+    assert release.url == "https://github.com/keteflips/naga-control/releases/tag/v0.4.0%2Blocal"
 
 
 def test_drafts_and_invalid_tags_are_omitted() -> None:
@@ -171,7 +171,7 @@ def test_fetch_request_contract_and_bounded_read(urlopen: MagicMock) -> None:
     query = urlopen.call_args.args[0]
     assert isinstance(query, request.Request)
     assert query.full_url == (
-        "https://api.github.com/repos/Rainexn0b/naga-control/releases?per_page=100&page=1"
+        "https://api.github.com/repos/keteflips/naga-control/releases?per_page=100&page=1"
     )
     assert query.get_method() == "GET"
     assert {name.lower(): value for name, value in query.header_items()} == {
@@ -201,7 +201,7 @@ def test_pagination_counts_raw_entries_and_never_follows_external_urls(
     assert result == parse_releases([entry("v0.11.0"), entry("v0.10.0")])
     assert all(response.closed for response in (first, second))
     assert [call.args[0].full_url for call in urlopen.call_args_list] == [
-        f"https://api.github.com/repos/Rainexn0b/naga-control/releases?per_page=100&page={page}"
+        f"https://api.github.com/repos/keteflips/naga-control/releases?per_page=100&page={page}"
         for page in (1, 2)
     ]
 

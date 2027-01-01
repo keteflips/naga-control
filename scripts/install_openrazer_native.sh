@@ -7,7 +7,8 @@ set -euo pipefail
 umask 077
 HOME="${HOME%/}"
 
-REPO="Rainexn0b/naga-control"
+# Autonomous fork: fetch helper sources from this fork.
+REPO="keteflips/naga-control"
 OPENRAZER_REPO="keteflips/openrazer"
 OPENRAZER_COMMIT="26b0eeb5ed70d638fa3528851adcd5e58369a7f5"
 PACKAGE_VERSION="3.12.1.pr2904.fix2-1"

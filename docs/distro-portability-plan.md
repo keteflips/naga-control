@@ -18,11 +18,11 @@ By user decision ALL completed current codebase is canonical v0.5.0
 artwork, plus ratchet config/tests/debt docs, safe 24 smoke identity, and all
 past approved runtime fixes) and further feature code is FROZEN until the
 image is published. No new hardware acceptance is claimed. See
-[GitHub releases](https://github.com/Rainexn0b/naga-control/releases) for
+[GitHub releases](https://github.com/keteflips/naga-control/releases) for
 current publication status.
 
 - CURRENT (canonical `4f14ed3`, validation-only `38050625832`
-  https://github.com/Rainexn0b/naga-control/actions/runs/38050625832): source
+  https://github.com/keteflips/naga-control/actions/runs/38050625832): source
   `38050625614` SUCCESS and validation `38050625832` SUCCESS. Metadata,
   OpenRazer build/metadata/cohort/imports/hashes, and full-profile source
   checks passed; controlled Ubuntu 22.04 / glibc 2.35 / x86_64 plus CPython
@@ -63,10 +63,10 @@ current publication status.
   per API contract while ID lookup works. User-approved recovery is retag of ONLY
   the unpublished tag after the ID fix and green CI, then rerun all CI via the tag;
   feature payload stays frozen. See
-  [GitHub releases](https://github.com/Rainexn0b/naga-control/releases) for status;
+  [GitHub releases](https://github.com/keteflips/naga-control/releases) for status;
   v0.4 remains latest public.
 - HISTORICAL before freeze (source `7e59003`, validation-only `38044500744`
-  https://github.com/Rainexn0b/naga-control/actions/runs/38044500744): controlled
+  https://github.com/keteflips/naga-control/actions/runs/38044500744): controlled
   Ubuntu 22.04 / glibc 2.35 / x86_64 plus CPython 3.12.15 build passed, finished-artifact
   static gate passed (208 native objects, providers_checked true, errors[]), and 22.04 baseline
   userspace checks passed (bundled runtime imports, offscreen QApplication, CLI help, temporary
@@ -78,7 +78,7 @@ current publication status.
   Staging and upload were unreached; publication skipped by dispatch design.
   Real reports: `desktop-artifact-gate.json` plus `desktop-appimage.raw.log` for the earlier `8bf093c`
   artifact, and the finished-artifact gate `smoke-diagnostic-artifact-gate.json` for `7e59003`. Earlier on source `8bf093c`: source `38043242149` SUCCESS and validation-only
-  `38043242656` https://github.com/Rainexn0b/naga-control/actions/runs/38043242656 also observed the
+  `38043242656` https://github.com/keteflips/naga-control/actions/runs/38043242656 also observed the
   first real static pass plus 22.04 baseline pass, with 24.04 FAILED without
   recorded diagnostic output; the later `7e59003` rerun exposed the
   permission-denied cause. First passed artifact on `8bf093c` is 123202040 bytes, squashFS offset 944632, sha256
@@ -93,7 +93,7 @@ current publication status.
 - Historical (2026-10-10, `7661eb4` = `f48b3a4` plus approved 12-path checker/Qt-payload
   trim, committed/pushed): source CI `38040471530` SUCCESS on `7661eb4`;
   validation-only Release `38040471477`
-  (https://github.com/Rainexn0b/naga-control/actions/runs/38040471477) assembled
+  (https://github.com/keteflips/naga-control/actions/runs/38040471477) assembled
   the trimmed AppImage in 31.2s (`Naga-Control-0.5.0-x86_64.AppImage`,
   123202040 bytes, sha256
   `7f1b636b76b54c487514e005b66b19ed30ecf926f8fcd4d64e2f66c91b29dc11`,
@@ -111,7 +111,7 @@ current publication status.
 - Prior reviewed snapshot (`f48b3a4`, 16 tray/extraction/docs paths,
   committed/pushed): source CI `37847748963` SUCCESS; validation-only Release
   `37847748826`
-  (https://github.com/Rainexn0b/naga-control/actions/runs/37847748826)
+  (https://github.com/keteflips/naga-control/actions/runs/37847748826)
   assembled in 56.2s (269670904 bytes, offset 944632, sha256
   `ed394d235db6c970876d7b986efc9c63a43e71de0afdb6fbc7a54ebf70b6823a`),
   extraction SUCCESS with 589 native objects, providers_checked true, then
@@ -312,8 +312,8 @@ install_user/uninstall/distro_report plus ShellCheck: exit 0 silent.
   12 errors**; logs unavailable: quality `37826632305`, validation Release `37826632804`.
 - Latest main runs both failed native segmentation fault (exit-11/shell 245) during
   `tests/test_gui_version_panel.py:89` update check:
-  quality `37827963916` https://github.com/Rainexn0b/naga-control/actions/runs/37827963916
-  and validation Release `37827964078` https://github.com/Rainexn0b/naga-control/actions/runs/37827964078
+  quality `37827963916` https://github.com/keteflips/naga-control/actions/runs/37827963916
+  and validation Release `37827964078` https://github.com/keteflips/naga-control/actions/runs/37827964078
 - Diagnostic logs: `/tmp/opencode/naga-portability/main-quality.failed.log` and
   `/tmp/opencode/naga-portability/main-validation.failed.log`; installs selected
   Python 3.12.15 and PySide6 6.12.0.
@@ -454,7 +454,7 @@ cover userspace only, not FUSE desktop, permissions, DKMS, session services, or 
    Only when green: verify six assets (AppImage plus sha256 plus three Arch
    packages plus sidecar), then run a safely isolated installer test or name
    the precise blocker. Publication status unknown pending real tag watch. See
-   [GitHub releases](https://github.com/Rainexn0b/naga-control/releases) for
+   [GitHub releases](https://github.com/keteflips/naga-control/releases) for
    current status. Release body comes from the root changelog extractor, not
    older skill body text; [release notes](release-notes.md) and
    [changelog](../changelog.md) match 0.5.0 metadata.

@@ -141,7 +141,7 @@ def test_documented_install_command_preserves_stdin_and_cleans(
         line
         for line in (ROOT / "README.md").read_text().splitlines()
         if line.strip()
-        == "curl -fsSL https://raw.githubusercontent.com/Rainexn0b/naga-control/main/install.sh -o install.sh && bash install.sh"
+        == "curl -fsSL https://raw.githubusercontent.com/keteflips/naga-control/main/install.sh -o install.sh && bash install.sh"
     ]
     assert len(matches) == 1
     command = matches[0].strip()
@@ -169,9 +169,9 @@ def test_documented_install_command_preserves_stdin_and_cleans(
     assert "args: \n" in result.stdout
     assert "stdin: preserved" in result.stdout
     urls = [item for command in commands for item in command if "https:" in item]
-    assert urls[0] == "https://raw.githubusercontent.com/Rainexn0b/naga-control/main/install.sh"
+    assert urls[0] == "https://raw.githubusercontent.com/keteflips/naga-control/main/install.sh"
     assert (
-        "https://raw.githubusercontent.com/Rainexn0b/naga-control/main/scripts/install_user.sh"
+        "https://raw.githubusercontent.com/keteflips/naga-control/main/scripts/install_user.sh"
         in urls
     )
     assert not list((fake.root / "temporary").iterdir())
@@ -217,7 +217,7 @@ def test_missing_opted_in_helper_fetched_only_from_selected_release(tmp_path: Pa
     ]
     assert (
         urls[-1]
-        == f"https://raw.githubusercontent.com/Rainexn0b/naga-control/{TAG}/scripts/install_openrazer.sh"
+        == f"https://raw.githubusercontent.com/keteflips/naga-control/{TAG}/scripts/install_openrazer.sh"
     )
     assert "fake prerequisite called" in result.stdout
     assert not any("--now" in command for command in commands)
@@ -290,13 +290,13 @@ def test_dispatcher_forwards_flag_without_unconditional_helper_fetch(
         item for command in commands if command[0] == "curl" for item in command if "https:" in item
     ]
     assert urls[:2] == [
-        "https://raw.githubusercontent.com/Rainexn0b/naga-control/old-ref/scripts/install_user.sh",
-        "https://raw.githubusercontent.com/Rainexn0b/naga-control/old-ref/scripts/uninstall.sh",
+        "https://raw.githubusercontent.com/keteflips/naga-control/old-ref/scripts/install_user.sh",
+        "https://raw.githubusercontent.com/keteflips/naga-control/old-ref/scripts/uninstall.sh",
     ]
     helpers = [url for url in urls if url.endswith("install_openrazer.sh")]
     assert helpers == (
         [
-            f"https://raw.githubusercontent.com/Rainexn0b/naga-control/{TAG}/scripts/install_openrazer.sh"
+            f"https://raw.githubusercontent.com/keteflips/naga-control/{TAG}/scripts/install_openrazer.sh"
         ]
         if opt_in
         else []

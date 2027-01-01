@@ -8,7 +8,8 @@ set -euo pipefail
 umask 077
 HOME="${HOME%/}"
 
-REPO="Rainexn0b/naga-control"
+# Autonomous fork: fetch app assets/helpers from this fork, not the original project.
+REPO="keteflips/naga-control"
 ASSET="Naga-Control-x86_64.AppImage"
 VERSION="${NAGA_CONTROL_VERSION:-}"
 BIN_DIR="$HOME/.local/bin"

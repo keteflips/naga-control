@@ -20,7 +20,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import cast
 
-_REPO = "Rainexn0b/naga-control"
+# Autonomous fork: staged helpers and pins come from keteflips/naga-control.
+_REPO = "keteflips/naga-control"
 _API = f"https://api.github.com/repos/{_REPO}/commits/refs%2Ftags%2F"
 _RAW = f"https://raw.githubusercontent.com/{_REPO}/"
 _PATH = "/usr/bin:/bin:/usr/sbin:/sbin"

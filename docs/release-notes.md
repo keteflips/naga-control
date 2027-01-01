@@ -23,7 +23,7 @@ user manager. Use one wired or HyperSpeed transport at a time.
 
 ## v0.6.2 (testing prerelease)
 
-See [GitHub releases](https://github.com/Rainexn0b/naga-control/releases) for
+See [GitHub releases](https://github.com/keteflips/naga-control/releases) for
 publication status. The generated body is the matching
 [`## [0.6.2]` changelog section](../changelog.md#062---2026-12-06).
 
@@ -50,7 +50,7 @@ publication status. The generated body is the matching
 
 ## v0.6.1 (testing prerelease)
 
-See [GitHub releases](https://github.com/Rainexn0b/naga-control/releases) for
+See [GitHub releases](https://github.com/keteflips/naga-control/releases) for
 publication status. The generated release body is the matching
 [`## [0.6.1]` changelog section](../changelog.md#061---2026-12-06).
 
@@ -110,7 +110,7 @@ evidence; if package verification fails, stop and inspect before proceeding.
 
 v0.6.0 through v0.6.2 were opt-in prereleases. v0.6.3 starts stable delivery.
 Prepare any release from CI-green GitHub `main`, and check
-[GitHub releases](https://github.com/Rainexn0b/naga-control/releases) for
+[GitHub releases](https://github.com/keteflips/naga-control/releases) for
 publication status. The matching `## [0.6.0]` section in
 [changelog.md](../changelog.md) is the generated release body; this overview is
 not the release body.
@@ -144,7 +144,7 @@ not the release body.
 - The tag-pinned app installer command is:
 
   ```bash
-  (umask 077; d=$(mktemp -d) && trap 'rm -rf "$d"' EXIT && trap 'exit 130' INT && trap 'exit 143' HUP TERM && curl -fsSL https://raw.githubusercontent.com/Rainexn0b/naga-control/v0.6.0/install.sh -o "$d/install.sh" && bash "$d/install.sh" --ref v0.6.0 --version v0.6.0)
+  (umask 077; d=$(mktemp -d) && trap 'rm -rf "$d"' EXIT && trap 'exit 130' INT && trap 'exit 143' HUP TERM && curl -fsSL https://raw.githubusercontent.com/keteflips/naga-control/v0.6.0/install.sh -o "$d/install.sh" && bash "$d/install.sh" --ref v0.6.0 --version v0.6.0)
   ```
 
   This does not opt into `--install-openrazer`, Dock pairing, or a live daemon
@@ -158,7 +158,7 @@ not the release body.
 
 Candidate v0.5.2 is prepared in source and changelog only, pending portable
 artifact checks and attended Devuan/hardware validation. It is not published;
-see [GitHub releases](https://github.com/Rainexn0b/naga-control/releases) for
+see [GitHub releases](https://github.com/keteflips/naga-control/releases) for
 current publication status. The candidate body would be the matching
 `## [0.5.2]` section in [changelog.md](../changelog.md), extracted by
 `scripts/prepare_release.py`. This overview is not the release body, and the
@@ -206,7 +206,7 @@ The release body is the matching
 extracted by `scripts/prepare_release.py`. This overview is not the release
 body, and the checkout installer notes below are not retroactive to already
 published tags. See
-[GitHub releases](https://github.com/Rainexn0b/naga-control/releases) for
+[GitHub releases](https://github.com/keteflips/naga-control/releases) for
 current publication status.
 
 ### Changes in 0.5.1 (summary)
@@ -260,7 +260,7 @@ The release body is the matching
 extracted by `scripts/prepare_release.py`. This overview is not the release
 body, and the checkout installer notes below are not retroactive to already
 published tags. See
-[GitHub releases](https://github.com/Rainexn0b/naga-control/releases) for
+[GitHub releases](https://github.com/keteflips/naga-control/releases) for
 current publication status. By user decision
 the current codebase state is the new v0.5.0 canonical snapshot (`4f14ed3`,
 includes key/chord, README, artwork, and all approved runtime fixes) and
@@ -268,7 +268,7 @@ further feature code is FROZEN until the image is published.
 
 Validation-only receipt (canonical `4f14ed3`, 2026-10-10 UTC): source run `38050625614`
 SUCCESS and validation-only run `38050625832`
-(https://github.com/Rainexn0b/naga-control/actions/runs/38050625832) SUCCESS.
+(https://github.com/keteflips/naga-control/actions/runs/38050625832) SUCCESS.
 Metadata, OpenRazer build/metadata/cohort/imports/hashes, and full-profile
 source checks passed; controlled Ubuntu 22.04 build plus static gate plus
 22.04 baseline passed 12:12:17-12:15:50Z, 24.04 smoke passed 12:15:50-12:16:18Z,
@@ -296,7 +296,7 @@ FAILED on draft tag lookup. Empty draft `408962506` has no assets and no publish
 binaries; tag endpoint 404s while ID lookup works. User-approved recovery is retag
 of ONLY the unpublished tag after the ID fix and green CI, then rerun all CI via
 the tag; feature code stays frozen and the v0.5.0 body from the root changelog stays
-unchanged. See [GitHub releases](https://github.com/Rainexn0b/naga-control/releases)
+unchanged. See [GitHub releases](https://github.com/keteflips/naga-control/releases)
 for status; v0.4 remains latest public. Env probe blocker (UID 1000, missing private
 bus, exit 1) is not an installer pass; hardware gates stay open with tray disabled.
 
@@ -304,7 +304,7 @@ bus, exit 1) is not an installer pass; hardware gates stay open with tray disabl
 
 On source `7e59003`: source run `38044500620` SUCCESS; validation-only run
 `38044500744`
-(https://github.com/Rainexn0b/naga-control/actions/runs/38044500744) passed the
+(https://github.com/keteflips/naga-control/actions/runs/38044500744) passed the
 controlled Ubuntu 22.04 build plus the finished-artifact static gate (208
 objects) and the 22.04 baseline userspace checks, then FAILED at the Ubuntu
 24.04 smoke step with `runuser: failed to execute /work/squashfs-root/AppRun:
@@ -313,14 +313,14 @@ skipped by dispatch design.
 
 On source `8bf093c`: source run `38043242149` SUCCESS and validation-only run
 `38043242656`
-(https://github.com/Rainexn0b/naga-control/actions/runs/38043242656) observed
+(https://github.com/keteflips/naga-control/actions/runs/38043242656) observed
 the first real static pass plus 22.04 baseline pass, with 24.04 FAILED without
 recorded diagnostic output; the later `7e59003` rerun exposed the
 permission-denied cause. Those pre-canonical passes do not certify the
 canonical payload.
 
 On committed `7661eb4`, validation-only run `38040471477`
-(https://github.com/Rainexn0b/naga-control/actions/runs/38040471477)
+(https://github.com/keteflips/naga-control/actions/runs/38040471477)
 passed AppImage assembly but the static finished-artifact gate FAILED after
 auditing 208 objects with 70 missing normal desktop runtime dependency
 errors; the 22.04 baseline and 24.04 smoke checks, staging, and upload were
@@ -395,7 +395,7 @@ smoke on `4f14ed3`.
   unsafe without isolated HOME, user units, bus, sudo, and udev context.
 - The static gate plus Ubuntu 22.04 baseline and 24.04 userspace launch checks
   are verified; the validation-only run staged/uploaded candidate assets. See
-  [GitHub releases](https://github.com/Rainexn0b/naga-control/releases) for
+  [GitHub releases](https://github.com/keteflips/naga-control/releases) for
   publication status. No full install, desktop, sudo, udev, service, or
   hardware pass is claimed.
 - Safety pins and the exact-pin OpenRazer cohort are unchanged; see the
@@ -470,7 +470,7 @@ as your desktop user from the checkout root:
 )
 ```
 
-The [Ubuntu 24.04 CI build](https://github.com/Rainexn0b/naga-control/actions/runs/52265587105/job/161629693296)
+The [Ubuntu 24.04 CI build](https://github.com/keteflips/naga-control/actions/runs/52265587105/job/161629693296)
 passed the package audits and checksum checks for all three packages.
 This covers building only. Before installing, review `native-build.json`,
 dependencies and conflicts, preserve your existing packages, and ensure DKMS,
@@ -859,9 +859,9 @@ and results. Run neither the GUI nor the service as root.
 ## Historical Notes
 
 GitHub publication dates in UTC are **2026-09-28** for
-[v0.1.4](https://github.com/Rainexn0b/naga-control/releases/tag/v0.1.4) and
+[v0.1.4](https://github.com/keteflips/naga-control/releases/tag/v0.1.4) and
 **2026-09-29** for
-[v0.2.0](https://github.com/Rainexn0b/naga-control/releases/tag/v0.2.0).
+[v0.2.0](https://github.com/keteflips/naga-control/releases/tag/v0.2.0).
 These historical releases and tags were verified before preparing 0.3.0.
 
 Earlier versions of this document, also copied into GitHub release bodies,

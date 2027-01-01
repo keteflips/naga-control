@@ -53,7 +53,7 @@ elif name == "installer-helper":
 elif name == "curl":
     url = next(arg for arg in args if arg.startswith("https://"))
     if url.endswith("/releases/latest"):
-        print("https://github.com/Rainexn0b/naga-control/releases/tag/v0.4.0")
+        print("https://github.com/keteflips/naga-control/releases/tag/v0.4.0")
     elif "api.github.com" in url and "/releases?" in url:
         if state.get("releases_api_failure"):
             sys.exit(22)
