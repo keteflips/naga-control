@@ -160,7 +160,7 @@ def test_regression_compiler_is_required(
 
 @pytest.mark.parametrize(
     ("count", "skip", "exit_code"),
-    [(81, False, 0), (81, True, 1), (80, False, 1), (82, False, 1)],
+    [(86, False, 0), (86, True, 1), (85, False, 1), (87, False, 1)],
 )
 def test_focused_suite_cannot_pass_with_silent_skips_or_missing_tests(
     monkeypatch: pytest.MonkeyPatch,

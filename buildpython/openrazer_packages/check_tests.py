@@ -22,7 +22,7 @@ TEST_MODULES = (
     "daemon.tests.test_serial_handover",
     "daemon.tests.test_serial_dbus",
 )
-EXPECTED_TESTS = 81
+EXPECTED_TESTS = 86
 
 
 @contextmanager

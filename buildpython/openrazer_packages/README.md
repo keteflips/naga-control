@@ -47,7 +47,7 @@ successfully: `daemon.tests.test_daemon_hotplug`,
 `daemon.tests.test_mouse_activity`, `daemon.tests.test_mouse_scroll_wheel`,
 `pylib.tests.test_mouse_scroll_mode`, `daemon.tests.test_serial_identity`,
 `daemon.tests.test_serial_handover`, and `daemon.tests.test_serial_dbus`.
-Exactly 81 tests must pass with **zero skips**. A count change requires
+Exactly 86 tests must pass with **zero skips**. A count change requires
 deliberate review, not a claim that a partially skipped suite passed. Tests use
 a private `HOME`, XDG directories, `TMPDIR`, and serial-D-Bus fixture root; all
 inherited `DBUS_*` variables are cleared during execution. The D-Bus regression
