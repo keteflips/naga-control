@@ -2,9 +2,11 @@
 
 ## Installer prerequisites
 
-v0.6.3 installs the app separately from OpenRazer. Only eligible Arch/CachyOS
-hosts with user systemd can opt into a local build during installation. For
-Ubuntu and other distributions see [manual backend setup](release-notes.md#required-openrazer).
+v0.6.4 installs the app separately from OpenRazer. Only eligible Arch/CachyOS
+hosts with user systemd can opt into a local build during installation (the
+[required OpenRazer guide](release-notes.md#required-openrazer) has the
+copy-and-paste one-command path). For Ubuntu and other distributions see the
+same [manual backend setup](release-notes.md#required-openrazer).
 This Naga Control fork needs the companion modified fork
 [`keteflips/openrazer`](https://github.com/keteflips/openrazer), branch
 `scroll-level-controls`, which adds Naga V3 Pro controls the original OpenRazer
@@ -62,7 +64,7 @@ modinfo -k "$(uname -r)" -F filename razermouse
 Look for `installed` on the correct kernel and architecture. Check
 `/var/log/pacman.log` and save `/var/lib/dkms/openrazer-driver/<version>/build/make.log`
 promptly; another build may replace it. `Usage: dkms-make KERNEL_VERSION`
-following `LLVM=1` indicates an old wrapper (#10). The v0.6.3 recipe accepts
+following `LLVM=1` indicates an old wrapper (#10). The v0.6.4 recipe accepts
 this Clang argument. Updating the AppImage alone leaves old packages intact.
 An eligible matching managed backend may receive a repair offer; `fix2`
 requires a [manual upgrade](release-notes.md#required-openrazer).
@@ -77,7 +79,7 @@ does not guarantee Secure Boot trust or module loading.
 
 If a Devuan/SysVinit `systemctl` shim rejects `--value`, use a matching
 installer and AppImage with experimental [session support](non-systemd.md)
-(included in v0.6.3 stable). On a fresh install, `auto` can fall
+(included in v0.6.3 and later stable releases). On a fresh install, `auto` can fall
 back to the desktop session bus, or pass `--service-manager session` to
 the managed installer to skip the systemd probe. v0.5.1 lacks this
 integration and the `PrepareShutdown`/`Exit` API. Existing systemd
@@ -415,7 +417,8 @@ without the optional snapshot `error_code` retain their existing error display.
    daemon against a module left loaded from an older package cohort.
 3. Use the [backend guide](release-notes.md#required-openrazer) for your
    distribution. Only the eligible Arch/CachyOS local build offers automated
-   package setup in v0.6.3. Ubuntu users need matching native packages.
+   package setup in v0.6.4. Ubuntu/Debian and other distributions need the
+   matching manual packages; the guide has copy-and-paste build/install steps.
    Rerunning the app-only install will leave the backend unchanged.
 4. Driver mode regression: clicks working without special-button mappings can
    indicate mode `0:0`, but this is not proof of its cause. Capture the app

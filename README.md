@@ -11,9 +11,18 @@ my own Razer Naga V3 Pro on Linux. I needed some improvements and additional
 features, so I did a bit of vibecoding to add them; hopefully they are useful to
 others too. Bug reports, feedback, and contributions are welcome.
 
-Hardware support in this fork requires the companion modified OpenRazer fork:
-[keteflips/openrazer](https://github.com/keteflips/openrazer), branch
-`scroll-level-controls`.
+Hardware support in this fork requires two repositories together:
+
+- `keteflips/naga-control` (this repository): the Naga Control installer,
+  AppImage, service, and GUI.
+- [keteflips/openrazer](https://github.com/keteflips/openrazer), branch
+  `scroll-level-controls`, commit
+  `60d312d4511563016b2eede94bf1a5d50663cbc0`: the required OpenRazer kernel
+  module, daemon, and Python client.
+
+Neither repository is complete alone: the AppImage does not bundle OpenRazer,
+and upstream OpenRazer packages do not provide the Naga V3 Pro controls this
+fork uses.
 
 ### Autonomous repositories
 
@@ -28,12 +37,13 @@ only as attribution.
 ### Why a separate OpenRazer fork?
 
 The original OpenRazer project (and the original Naga V3 Pro compatibility
-baseline) does not expose every Naga V3 Pro control this version uses. This
-companion fork is based on that compatibility work and adds Naga V3 Pro
-functions the original does not have-most notably five-level scroll
-acceleration strength and Smart Reel trigger sensitivity. Naga Control depends
-on those extra capabilities so these settings can be saved, applied, and
-reported back from the mouse.
+baseline) does not expose every Naga V3 Pro control this version uses. The
+companion fork `keteflips/openrazer` (branch `scroll-level-controls`, pinned at
+commit `60d312d4511563016b2eede94bf1a5d50663cbc0`) is based on that compatibility
+work and adds Naga V3 Pro functions the original does not have - most notably
+five-level scroll acceleration strength and Smart Reel trigger sensitivity.
+Naga Control depends on those extra capabilities so these settings can be
+saved, applied, and reported back from the mouse.
 
 ![Settings tab with DPI stages, polling rate, scroll behavior, and lighting](assets/screenshots/Settings.png)
 
@@ -76,9 +86,36 @@ build floor, not certification of every distribution.
 Hardware use additionally needs the companion modified OpenRazer kernel module,
 daemon, and host Python client installed separately from
 [keteflips/openrazer](https://github.com/keteflips/openrazer) (branch
-`scroll-level-controls`); the bundled runtime does not include the backend. See
-[required OpenRazer](docs/release-notes.md#required-openrazer) for installation
-steps and why this fork is required.
+`scroll-level-controls`, pinned at commit
+`60d312d4511563016b2eede94bf1a5d50663cbc0`); the bundled runtime does not include
+the backend. See [required OpenRazer](docs/release-notes.md#required-openrazer)
+for exact manual build and install commands and why this fork is required.
+
+### Install both components (copy and paste)
+
+**Arch/CachyOS with user systemd:** this single command installs the Naga
+Control AppImage and, when no compatible OpenRazer backend is present, locally
+builds and installs the pinned `keteflips/openrazer` fork. The installer asks
+before building/changing packages and pacman shows its own transaction prompts:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/keteflips/naga-control/main/install.sh -o install.sh && bash install.sh --install-openrazer
+```
+
+Install the build prerequisites first: `base-devel`, `git`, `dkms`, `bsdtar`
+(libarchive), system Python 3, and headers/toolchain matching the running
+kernel (`linux-headers`, plus `clang`, `llvm`, and `lld` on Clang kernels).
+FUSE2 and a normal user systemd desktop session are also required. Never run the
+installer, GUI, or service as root. Reboot and log in again after OpenRazer
+packages are installed, then verify the backend before relying on the mouse.
+
+**Ubuntu/Debian/Fedora/openSUSE and other distributions:** the Naga Control
+installer is app-only outside Arch/CachyOS. Follow the copy-and-paste
+[manual OpenRazer backend instructions](docs/release-notes.md#required-openrazer)
+to build and install the three matching packages from the pinned fork, then
+install the Naga Control AppImage with the stable command below. Session-mode
+desktops also use this manual backend path; the same guide has an unprivileged
+source-staging route for other distributions.
 
 ### Recommended: Stable release
 
@@ -88,9 +125,11 @@ Download the installer to a file, then run it. Do not pipe it into bash:
 curl -fsSL https://raw.githubusercontent.com/keteflips/naga-control/main/install.sh -o install.sh && bash install.sh
 ```
 
-This installs the latest published stable AppImage. Rerun it to update.
-Use this command to move from v0.6.3 to v0.6.4. The prerelease channel can
-select an older version.
+This installs the latest published stable AppImage. Rerun it to update. It is
+app-only unless `--install-openrazer` is passed or the interactive Arch/CachyOS
+backend offer is accepted; on other distributions install the manual backend
+first (see above). Use this command to move from v0.6.3 to v0.6.4. The
+prerelease channel can select an older version.
 
 ### Opt-in: Latest published prerelease
 
@@ -121,10 +160,12 @@ Review the selected tag's
 before installing.
 
 OpenRazer installation is separate and requires consent. In v0.6.4, eligible
-Arch/CachyOS desktops with user systemd can opt into a local backend build.
-Other hosts get an app-only install. If `lsusb` shows the mouse but Naga
-Control cannot detect it, check the driver, daemon and Python client. See
-[required OpenRazer and Ubuntu build instructions](docs/release-notes.md#required-openrazer).
+Arch/CachyOS desktops with user systemd can opt into the local build of
+`keteflips/openrazer` (branch `scroll-level-controls`, commit `60d312d4...`).
+Other hosts get an app-only install and need the manual matching backend. If
+`lsusb` shows the mouse but Naga Control cannot detect it, check the driver,
+daemon and Python client. See
+[required OpenRazer and manual build instructions](docs/release-notes.md#required-openrazer).
 
 For reproducible installation, updates, and recovery, see the
 [installation guide](docs/installation.md) and [upgrades and

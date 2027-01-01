@@ -449,34 +449,42 @@ commits have used that package version. Upstream
 [PR #2904](https://github.com/openrazer/openrazer/pull/2904) was still open on
 2026-12-28.
 
-**Arch/CachyOS with user systemd:** The [optional local build](#optional-local-openrazer-build)
-resolves the current compatible fork commit at install time. It can differ
-from the CI baseline. The installer can also offer the [active-kernel
-repair](#candidate-scope-and-repair) for a matching managed installation.
-An old `fix2` installation needs a reviewed migration; it is never silently
-replaced. Keep all three old archives and hashes for rollback, and follow the
-[Arch recipe](../buildpython/openrazer_packages/README.md) for a manual build.
-
-**Ubuntu/Debian:** Package setup is manual. The legacy first-install helper
-targets fix2 and refuses this release. To build the three matching local
-packages, use a clean v0.6.3 Naga Control checkout on the target host. You
-need Git, make, dpkg-dev, system Python 3.10+ and python3-setuptools. Run
-as your desktop user from the checkout root:
+**Arch/CachyOS with user systemd:** Run the copy-and-paste
+[install both components command](../README.md#install-both-components-copy-and-paste):
 
 ```bash
-(
-  set -eu
-  source_dir=$(mktemp -d)
-  output=$(mktemp -d)
-  git -C "$source_dir" init
-  git -C "$source_dir" fetch --depth=1 https://github.com/keteflips/openrazer.git 60d312d4511563016b2eede94bf1a5d50663cbc0
-  git -C "$source_dir" checkout --detach FETCH_HEAD
-  /usr/bin/python3 -B -m buildpython.openrazer_native --family debian \
-    --pin buildpython/openrazer_packages/pin.conf --source "$source_dir" --output "$output"
-  cd "$output"
-  sha256sum --strict --check openrazer-native-packages.sha256
-  printf 'Review packages in %s; source checkout: %s\n' "$output" "$source_dir"
-)
+curl -fsSL https://raw.githubusercontent.com/keteflips/naga-control/main/install.sh -o install.sh && bash install.sh --install-openrazer
+```
+
+It resolves and verifies the current `scroll-level-controls` commit against the
+release pin at install time, locally builds the three packages from
+`keteflips/openrazer`, and offers one interactive pacman transaction. The
+installer can also offer the [active-kernel repair](#candidate-scope-and-repair)
+for a matching managed installation. An old `fix2` installation needs a
+reviewed migration; it is never silently replaced. Keep all three old archives
+and hashes for rollback, and follow the
+[Arch recipe](../buildpython/openrazer_packages/README.md) for a manual build.
+
+**Ubuntu/Debian (copy and paste from a fresh terminal):** Package setup is
+manual. The legacy first-install helper targets fix2 and refuses this release.
+The following commands clone the v0.6.4 Naga Control builder, build the three
+matching local packages from the pinned `keteflips/openrazer` commit, and verify
+their checksums. They run as your desktop user; you need Git, make, dpkg-dev,
+system Python 3.10+ and python3-setuptools. Run them in the same shell:
+
+```bash
+git clone --depth=1 --branch v0.6.4 https://github.com/keteflips/naga-control.git naga-control-v0.6.4
+cd naga-control-v0.6.4
+source_dir=$(mktemp -d)
+output="$PWD/openrazer-fix3-packages"
+mkdir -m 700 "$output"
+git -C "$source_dir" init
+git -C "$source_dir" fetch --depth=1 https://github.com/keteflips/openrazer.git 60d312d4511563016b2eede94bf1a5d50663cbc0
+git -C "$source_dir" checkout --detach FETCH_HEAD
+/usr/bin/python3 -B -m buildpython.openrazer_native --family debian \
+  --pin buildpython/openrazer_packages/pin.conf --source "$source_dir" --output "$output"
+(cd "$output" && sha256sum --strict --check openrazer-native-packages.sha256)
+ls -l "$output"
 ```
 
 The [Ubuntu 24.04 CI build](https://github.com/keteflips/naga-control/actions/runs/52265587105/job/161629693296)
@@ -486,17 +494,37 @@ dependencies and conflicts, preserve your existing packages, and ensure DKMS,
 matching kernel headers and toolchain are available. Quit the GUI and stop
 the mapping service before a backend change. Review all three local packages
 together in your package manager. Do not mix them with distribution packages
-or force conflicts. Verify DKMS for the running kernel, group membership
-(`openrazer`) and signing policy, reboot, then check the user daemon and
-[service snapshot](installation.md#install-and-update). A successful build
-does not establish module loading, device detection or physical input.
+or force conflicts. From the same checkout root, install only the exact three
+matching packages after review:
+
+```bash
+sudo apt install \
+  ./openrazer-fix3-packages/openrazer-driver-dkms-local_3.12.1.pr2904.fix3-1_all.deb \
+  ./openrazer-fix3-packages/openrazer-daemon-local_3.12.1.pr2904.fix3-1_all.deb \
+  ./openrazer-fix3-packages/python-openrazer-local_3.12.1.pr2904.fix3-1_all.deb
+```
+
+Then install the Naga Control AppImage with the
+[stable command](../README.md#recommended-stable-release). Verify DKMS for the
+running kernel, group membership (`openrazer`) and signing policy, reboot, then
+check the user daemon and [service snapshot](installation.md#install-and-update).
+A successful build does not establish module loading, device detection or
+physical input.
+
+**Fedora/openSUSE:** The same unprivileged builder supports `--family fedora`
+and `--family opensuse`; it writes three matching `-local-3.12.1.pr2904.fix3-1`
+RPMs plus `openrazer-native-packages.sha256` and `native-build.json`. Install
+all three together with the distribution's package manager after review; do not
+mix them with upstream OpenRazer packages or force conflicts. This native route
+remains experimental and untested end to end.
 
 **Other distributions:** See the [manual build notes](#other-distributions-manual-matching-source-native-build).
 
 ### Historical v0.5.x and v0.6.0 packaging
 
 The prebuilt Arch and automated fix2 native installation instructions below
-describe earlier release paths. They do not apply to the v0.6.3 AppImage.
+describe earlier release paths. They do not apply to the current v0.6.4
+AppImage.
 
 Earlier v0.5.x candidate documentation below records the then-current custom
 baseline at commit

@@ -19,6 +19,13 @@ extra features this fork depends on, so fetching from the original would give
 users incompatible versions; links to the original project are kept only for
 attribution.
 
+For the shortest copy-and-paste paths, see
+[Install both components](../README.md#install-both-components-copy-and-paste)
+in the README. Arch/CachyOS with user systemd can install the app and build
+the pinned backend in one consented command; Ubuntu/Debian have a complete
+build-and-install block in [Required OpenRazer](release-notes.md#required-openrazer),
+and Fedora/openSUSE use the same native builder with their family flag.
+
 ## Install and update
 
 Download the installer to a file, then run it. Do not pipe it into bash:
@@ -142,10 +149,11 @@ than pretending an old binary supports it.
 
 ## App-only default and backend opt-in
 
-v0.6.3 is an app-only release with an AppImage and checksum. Ubuntu, Debian, Fedora,
-openSUSE, other distributions and session-mode users need a compatible
-manual backend. See [Required OpenRazer](release-notes.md#required-openrazer)
-for the source revision and Ubuntu build steps.
+v0.6.4 is an app-only release with an AppImage and checksum. Ubuntu, Debian,
+Fedora, openSUSE, other distributions and session-mode users need a compatible
+manual backend from the pinned `keteflips/openrazer` fork. See
+[Required OpenRazer](release-notes.md#required-openrazer) for copy-and-paste
+build/install steps and the source revision.
 
 On Arch/CachyOS with pacman and user systemd, the ordinary command can offer
 an unprivileged local build for an absent or recognized managed backend.

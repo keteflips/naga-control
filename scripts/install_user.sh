@@ -94,7 +94,7 @@ while [ "$#" -gt 0 ]; do
       SERVICE_MANAGER_REQ="$2"; shift 2 ;;
     -h|--help)
       echo "usage: install_user.sh [--version <tag>] [--install-openrazer] [--restart-service] [--service-manager auto|systemd|session]"
-      echo "App-only by default. v0.6.3 offers interactive OpenRazer builds on eligible Arch/CachyOS hosts with user systemd. Other hosts require manual backend setup."
+      echo "App-only by default. v0.6.4 offers interactive OpenRazer fork builds on eligible Arch/CachyOS hosts with user systemd. Other hosts require manual backend setup from keteflips/openrazer."
       echo "--install-openrazer explicitly requests setup where supported. NAGA_CONTROL_INSTALL_OPENRAZER=1 opts in; =0 skips backend setup."
       echo "--restart-service consents to a graceful Naga-only stop/resume; quit the GUI and release controls first."
       echo "--service-manager auto prefers a usable user systemd manager, else session when a live session D-Bus is reachable; persisted mode wins auto; explicit mismatch is refused."

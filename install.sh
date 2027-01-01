@@ -25,17 +25,18 @@ ref (default: ${BOOTSTRAP_REF}); override with --ref or
 NAGA_CONTROL_BOOTSTRAP_REF. By default, a checkout runs its local scripts.
 --prerelease selects the latest published non-draft prerelease, then uses that
 same tag for both bootstrap source and app version; it requires curl and Python 3.
-App-only by default. v0.6.3 offers interactive OpenRazer setup on eligible
-Arch/CachyOS hosts with user systemd. Other hosts need a compatible manual
-backend; see docs/release-notes.md#required-openrazer. Forward
---install-openrazer for explicit setup on supported hosts.
+App-only by default. v0.6.4 offers interactive OpenRazer fork build/setup on
+eligible Arch/CachyOS hosts with user systemd. Other hosts need a compatible
+manual backend from keteflips/openrazer; see
+docs/release-notes.md#required-openrazer. Forward --install-openrazer for
+explicit setup on supported hosts.
 NAGA_CONTROL_INSTALL_OPENRAZER=0 hard skips, =1 opts in.
 
 Examples:
-  (umask 077; d=\$(mktemp -d) && trap 'rm -rf "\$d"' EXIT && trap 'exit 130' INT && trap 'exit 143' HUP TERM && curl -fsSL https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/v0.6.3/install.sh -o "\$d/install.sh" && bash "\$d/install.sh" --ref v0.6.3 --version v0.6.3)
+  (umask 077; d=\$(mktemp -d) && trap 'rm -rf "\$d"' EXIT && trap 'exit 130' INT && trap 'exit 143' HUP TERM && curl -fsSL https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/v0.6.4/install.sh -o "\$d/install.sh" && bash "\$d/install.sh" --ref v0.6.4 --version v0.6.4)
   # Add --install-openrazer to that bash command for explicit opt-in.
   # New checkout installer safety is not retroactive to published older scripts.
-  ./install.sh --version v0.6.3
+  ./install.sh --version v0.6.4
 EOF
 }
 
