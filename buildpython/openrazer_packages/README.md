@@ -104,7 +104,7 @@ review and new package/hardware acceptance.
 
 ## Installation and exact-pin hardware caveat
 
-For v0.6.3 use the [local build](../../docs/release-notes.md#required-openrazer).
+For v0.6.4 use the [local build](../../docs/release-notes.md#required-openrazer).
 When using package archives, install only the coherent three-package set selected from the strictly
 validated sidecar, together in one visible privileged `pacman -U` transaction.
 The opt-in installer owns host compatibility and conflict checks; do not select

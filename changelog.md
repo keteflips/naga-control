@@ -14,6 +14,16 @@ installing or upgrading.
 
 ### Added
 
+### Changed
+
+### Fixed
+
+## [0.6.4] - 2027-01-01
+
+### Added
+
+- Hold-to-repeat button actions repeat a key or modifier combination at an
+  adjustable interval while the mapped button is held.
 - Five-level scroll acceleration strength and Smart Reel trigger sensitivity,
   persisted in profiles, exposed in the Settings UI, applied through the
   hardware backend, and reported in hardware snapshots.
@@ -30,15 +40,6 @@ installing or upgrading.
   author's repository, since the fork is autonomous and carries features that
   the original does not provide. The original repository link remains only as
   attribution.
-
-### Fixed
-
-## [0.6.4] - 2027-01-01
-
-### Added
-
-- Hold-to-repeat button actions repeat a key or modifier combination at an
-  adjustable interval while the mapped button is held.
 
 ## [0.6.3] - 2026-12-28
 

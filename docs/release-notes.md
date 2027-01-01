@@ -1,13 +1,22 @@
 # Release Notes
 
 The root [changelog.md](../changelog.md) is the authoritative versioned release
-history. It contains Unreleased and the dated 0.6.3, 0.6.2, 0.6.1, 0.6.0, 0.5.2,
-0.5.1, 0.5.0, 0.4.0, 0.3.0, 0.2.0, and 0.1.4 entries. See GitHub releases for
+history. It contains Unreleased and the dated 0.6.4, 0.6.3, 0.6.2, 0.6.1, 0.6.0,
+0.5.2, 0.5.1, 0.5.0, 0.4.0, 0.3.0, 0.2.0, and 0.1.4 entries. See GitHub releases for
 current publication status.
 Release publishing extracts only the
 matching version section via `scripts/prepare_release.py`, not this overview
 or the entire changelog. The v0.5.1 and v0.5.0 GitHub bodies use their matching
 `## [0.5.1]` and `## [0.5.0]` sections of the root changelog.
+
+## v0.6.4 (stable)
+
+This fork release adds hold-to-repeat button actions, five-level scroll
+acceleration strength and Smart Reel trigger sensitivity, requires the
+companion modified OpenRazer fork (`keteflips/openrazer`, branch
+`scroll-level-controls`), and makes the fork repositories autonomous. Use the
+[stable command](../README.md#recommended-stable-release); see the matching
+`## [0.6.4]` section in [changelog.md](../changelog.md) for details.
 
 ## v0.6.3 (stable)
 

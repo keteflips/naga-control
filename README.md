@@ -89,7 +89,7 @@ curl -fsSL https://raw.githubusercontent.com/keteflips/naga-control/main/install
 ```
 
 This installs the latest published stable AppImage. Rerun it to update.
-Use this command to move from v0.6.2 to v0.6.3. The prerelease channel can
+Use this command to move from v0.6.3 to v0.6.4. The prerelease channel can
 select an older version.
 
 ### Opt-in: Latest published prerelease
@@ -120,7 +120,7 @@ Review the selected tag's
 [release notes](docs/release-notes.md) and [GitHub release](https://github.com/keteflips/naga-control/releases)
 before installing.
 
-OpenRazer installation is separate and requires consent. In v0.6.3, eligible
+OpenRazer installation is separate and requires consent. In v0.6.4, eligible
 Arch/CachyOS desktops with user systemd can opt into a local backend build.
 Other hosts get an app-only install. If `lsusb` shows the mouse but Naga
 Control cannot detect it, check the driver, daemon and Python client. See

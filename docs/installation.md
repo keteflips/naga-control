@@ -51,7 +51,7 @@ channel; the selected tag supplies both. `NAGA_CONTROL_BOOTSTRAP_REF` and
 version cannot diverge. To pin either channel, omit `--prerelease` and use
 the explicit tags below.
 
-### v0.6.3 stable
+### v0.6.4 stable
 
 To upgrade from v0.6.0, v0.6.1 or v0.6.2, select **Quit** in the tray
 and use the stable command above without `--prerelease`. Check the
