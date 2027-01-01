@@ -10,6 +10,7 @@ from naga_control.domain.actions import (
     DisabledAction,
     KeyAction,
     KeyComboAction,
+    RepeatKeyAction,
 )
 from naga_control.domain.intents import (
     ActionIntent,
@@ -18,6 +19,7 @@ from naga_control.domain.intents import (
     MouseButtonOutputIntent,
 )
 from naga_control.domain.profiles import LogicalControlId, Profile
+from naga_control.service.key_repeat import RepeatChange, RepeatStart, RepeatStop
 
 
 @dataclass(frozen=True, slots=True)
@@ -25,6 +27,7 @@ class DispatchResult:
     handled: bool
     intents: tuple[ActionIntent, ...] = ()
     unsafe: bool = False
+    repeat_changes: tuple[RepeatChange, ...] = ()
 
 
 class ActionDispatcher:
@@ -39,6 +42,9 @@ class ActionDispatcher:
     def set_profile(self, profile: Profile) -> None:
         self._profile = profile
 
+    def key_is_held(self, key: str) -> bool:
+        return self._key_counts.get(key, 0) > 0
+
     def dispatch(self, control_id: LogicalControlId, value: int) -> DispatchResult:
         if value not in {0, 1, 2}:
             return DispatchResult(False, self.release_all(), unsafe=True)
@@ -47,30 +53,46 @@ class ActionDispatcher:
                 return DispatchResult(self._held[control_id] is not None)
             action = self._profile.bindings.action_for(control_id, self._profile.plate_layout)
             self._held[control_id] = action
-            return self._result_for(action, 1)
+            return self._result_for(action, 1, control_id)
         if control_id not in self._held:
             return DispatchResult(False)
         action = self._held[control_id]
         if value == 0:
             del self._held[control_id]
-        return self._result_for(action, value)
+        return self._result_for(action, value, control_id)
 
     def release_controls(self, control_ids: Iterable[LogicalControlId]) -> tuple[ActionIntent, ...]:
+        return self.release_controls_with_repeats(control_ids)[0]
+
+    def release_controls_with_repeats(
+        self, control_ids: Iterable[LogicalControlId]
+    ) -> tuple[tuple[ActionIntent, ...], tuple[RepeatChange, ...]]:
         intents: list[ActionIntent] = []
+        changes: list[RepeatChange] = []
         for control_id in control_ids:
             if control_id in self._held:
                 action = self._held.pop(control_id)
-                intents.extend(self._result_for(action, 0).intents)
-        return tuple(intents)
+                result = self._result_for(action, 0, control_id)
+                intents.extend(result.intents)
+                changes.extend(result.repeat_changes)
+        return tuple(intents), tuple(changes)
 
     def release_all(self) -> tuple[ActionIntent, ...]:
+        return self.release_all_with_repeats()[0]
+
+    def release_all_with_repeats(self) -> tuple[tuple[ActionIntent, ...], tuple[RepeatChange, ...]]:
         intents: list[ActionIntent] = []
+        changes: list[RepeatChange] = []
         for control_id in reversed(tuple(self._held)):
             action = self._held.pop(control_id)
-            intents.extend(self._result_for(action, 0).intents)
-        return tuple(intents)
+            result = self._result_for(action, 0, control_id)
+            intents.extend(result.intents)
+            changes.extend(result.repeat_changes)
+        return tuple(intents), tuple(changes)
 
-    def _result_for(self, action: Action | None, value: int) -> DispatchResult:
+    def _result_for(
+        self, action: Action | None, value: int, control_id: LogicalControlId
+    ) -> DispatchResult:
         if action is None:
             return DispatchResult(False)
         if isinstance(action, DisabledAction):
@@ -80,6 +102,8 @@ class ActionDispatcher:
             return DispatchResult(True, intents)
         if isinstance(action, KeyAction):
             return DispatchResult(True, tuple(self._key_intents(action.key, value)))
+        if isinstance(action, RepeatKeyAction):
+            return self._repeat_result(action, value, control_id)
         if isinstance(action, KeyComboAction):
             return DispatchResult(True, tuple(self._combo_intents(action, value)))
         return DispatchResult(True, tuple(self._mouse_intents(action.button, value)))
@@ -92,6 +116,29 @@ class ActionDispatcher:
         if value == 2:
             return [KeyOutputIntent(key, 2)] if count and key not in MODIFIER_KEYS else []
         return self._release_key(key, count)
+
+    def _repeat_result(
+        self, action: RepeatKeyAction, value: int, control_id: LogicalControlId
+    ) -> DispatchResult:
+        if value == 1:
+            intents = [
+                intent for modifier in action.modifiers for intent in self._key_intents(modifier, 1)
+            ]
+            if self._key_counts.get(action.key, 0) == 0:
+                intents.extend((KeyOutputIntent(action.key, 1), KeyOutputIntent(action.key, 0)))
+            return DispatchResult(
+                True,
+                tuple(intents),
+                repeat_changes=(RepeatStart(control_id, action.key, action.interval_ms),),
+            )
+        if value == 2:
+            return DispatchResult(True)
+        intents = [
+            intent
+            for modifier in reversed(action.modifiers)
+            for intent in self._key_intents(modifier, 0)
+        ]
+        return DispatchResult(True, tuple(intents), repeat_changes=(RepeatStop(control_id),))
 
     def _combo_intents(self, action: KeyComboAction, value: int) -> list[KeyOutputIntent]:
         if value == 1:

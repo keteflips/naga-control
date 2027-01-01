@@ -3,6 +3,9 @@ from collections.abc import Mapping
 from typing import Literal, cast
 
 from naga_control.domain.actions import (
+    DEFAULT_REPEAT_INTERVAL_MS,
+    MAX_REPEAT_INTERVAL_MS,
+    MIN_REPEAT_INTERVAL_MS,
     Action,
     DeviceAction,
     DeviceActionToken,
@@ -10,6 +13,7 @@ from naga_control.domain.actions import (
     KeyAction,
     KeyComboAction,
     MouseButtonAction,
+    RepeatKeyAction,
 )
 from naga_control.domain.errors import ConfigValidationError
 from naga_control.domain.hardware import DeviceMode
@@ -134,13 +138,19 @@ def _parse_action(value: object, path: str) -> Action:
     allowed_fields = {
         "disabled": {"type"},
         "key": {"type", "key"},
+        "repeat_key": {"type", "key", "modifiers", "interval_ms"},
         "key_combo": {"type", "modifiers", "key"},
         "mouse_button": {"type", "button"},
         "device": {"type", "action"},
     }
     if action_type not in allowed_fields:
         raise ConfigValidationError(f"{path}.type", "must be a supported action type")
-    _fields(table, allowed_fields[action_type], path)
+    optional_fields: frozenset[str] = (
+        frozenset(("modifiers", "interval_ms")) if action_type == "repeat_key" else frozenset()
+    )
+    _fields(table, allowed_fields[action_type], path, optional=optional_fields)
+    if action_type == "repeat_key":
+        return _parse_repeat_key(table, path)
     try:
         if action_type == "disabled":
             return DisabledAction()
@@ -161,6 +171,28 @@ def _parse_action(value: object, path: str) -> Action:
         return DeviceAction(
             cast(DeviceActionToken, _string(_required(table, "action", path), f"{path}.action"))
         )
+    except ConfigValidationError as exc:
+        raise ConfigValidationError(f"{path}.{exc.field_path}", exc.message) from exc
+
+
+def _parse_repeat_key(table: Mapping[str, object], path: str) -> RepeatKeyAction:
+    key = _string(_required(table, "key", path), f"{path}.key")
+    modifiers = tuple(
+        _string(item, f"{path}.modifiers[{index}]")
+        for index, item in enumerate(_array(table.get("modifiers", []), f"{path}.modifiers"))
+    )
+    interval_ms = (
+        _integer(
+            table["interval_ms"],
+            f"{path}.interval_ms",
+            MIN_REPEAT_INTERVAL_MS,
+            MAX_REPEAT_INTERVAL_MS,
+        )
+        if "interval_ms" in table
+        else DEFAULT_REPEAT_INTERVAL_MS
+    )
+    try:
+        return RepeatKeyAction(key=key, modifiers=modifiers, interval_ms=interval_ms)
     except ConfigValidationError as exc:
         raise ConfigValidationError(f"{path}.{exc.field_path}", exc.message) from exc
 

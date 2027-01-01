@@ -8,6 +8,7 @@ from naga_control.domain.actions import (
     KeyAction,
     KeyComboAction,
     MouseButtonAction,
+    RepeatKeyAction,
 )
 from naga_control.domain.profiles import (
     Binding,
@@ -78,6 +79,13 @@ def _action_data(action: Action) -> dict[str, object]:
         return {"type": "disabled"}
     if isinstance(action, KeyAction):
         return {"type": "key", "key": action.key}
+    if isinstance(action, RepeatKeyAction):
+        return {
+            "type": "repeat_key",
+            "key": action.key,
+            "modifiers": list(action.modifiers),
+            "interval_ms": action.interval_ms,
+        }
     if isinstance(action, KeyComboAction):
         return {"type": "key_combo", "modifiers": list(action.modifiers), "key": action.key}
     if isinstance(action, MouseButtonAction):

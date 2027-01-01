@@ -4,11 +4,20 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from functools import partial
 
-from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QWidget
+from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QSpinBox, QWidget
 
-from naga_control.domain.actions import DEVICE_ACTIONS, MOUSE_BUTTONS, Action
+from naga_control.domain.actions import (
+    DEFAULT_REPEAT_INTERVAL_MS,
+    DEVICE_ACTIONS,
+    MAX_REPEAT_INTERVAL_MS,
+    MIN_REPEAT_INTERVAL_MS,
+    MOUSE_BUTTONS,
+    Action,
+    RepeatKeyAction,
+)
 from naga_control.gui.actions_view import (
     ACTION_KINDS,
+    action_interval_ms,
     action_kind,
     control_display_name,
     format_action_detail,
@@ -23,6 +32,7 @@ class ButtonRow:
     control_id: str
     kind_box: QComboBox
     detail_edit: QComboBox
+    interval_spin: QSpinBox
     record_button: KeyRecorder
     number_label: QLabel
 
@@ -31,6 +41,9 @@ class ButtonRow:
 
     def selected_detail(self) -> str:
         return self.detail_edit.currentText().strip()
+
+    def selected_interval_ms(self) -> int:
+        return self.interval_spin.value()
 
 
 def sync_detail_options(row: ButtonRow, action: Action | None = None) -> None:
@@ -44,15 +57,26 @@ def sync_detail_options(row: ButtonRow, action: Action | None = None) -> None:
     else:
         items = [format_action_detail(action)] if action is not None else [""]
     row.detail_edit.blockSignals(True)
+    row.interval_spin.blockSignals(True)
     try:
         row.detail_edit.clear()
         row.detail_edit.addItems(items)
         if action is not None:
             row.detail_edit.setCurrentText(format_action_detail(action))
+        if kind == "repeat_key":
+            value = (
+                action.interval_ms
+                if isinstance(action, RepeatKeyAction)
+                else DEFAULT_REPEAT_INTERVAL_MS
+            )
+            row.interval_spin.setValue(value)
     finally:
         row.detail_edit.blockSignals(False)
+        row.interval_spin.blockSignals(False)
     row.detail_edit.setEnabled(kind not in ("disabled", "passthrough"))
-    row.record_button.setVisible(kind in ("key", "key_combo"))
+    row.interval_spin.setVisible(kind == "repeat_key")
+    row.interval_spin.setEnabled(kind == "repeat_key")
+    row.record_button.setVisible(kind in ("key", "repeat_key", "key_combo"))
 
 
 def build_button_row(
@@ -62,7 +86,7 @@ def build_button_row(
     label: str,
     *,
     on_kind_changed: Callable[[ButtonRow, str], None],
-    on_detail_changed: Callable[[str], None],
+    on_detail_changed: Callable[[], None],
     on_recorded: Callable[[ButtonRow, str, str], None],
 ) -> ButtonRow:
     kind_box = ClickWheelComboBox()
@@ -71,6 +95,12 @@ def build_button_row(
     detail_edit = ClickWheelComboBox()
     detail_edit.setEditable(True)
     detail_edit.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
+    interval_spin = QSpinBox()
+    interval_spin.setRange(MIN_REPEAT_INTERVAL_MS, MAX_REPEAT_INTERVAL_MS)
+    interval_spin.setSingleStep(50)
+    interval_spin.setSuffix(" ms")
+    interval_spin.setValue(action_interval_ms(action))
+    interval_spin.setMinimumWidth(0)
     record_button = KeyRecorder()
     row = QHBoxLayout()
     row.setContentsMargins(4, 2, 4, 2)
@@ -91,6 +121,7 @@ def build_button_row(
     )
     row.addWidget(kind_box, 1)
     row.addWidget(detail_edit, 1)
+    row.addWidget(interval_spin, 0)
     row.addWidget(record_button)
     root = QWidget()
     root.setLayout(row)
@@ -99,11 +130,20 @@ def build_button_row(
         control_id=control,
         kind_box=kind_box,
         detail_edit=detail_edit,
+        interval_spin=interval_spin,
         record_button=record_button,
         number_label=number_label,
     )
+
+    def detail_changed(_text: str) -> None:
+        on_detail_changed()
+
+    def interval_changed(_value: int) -> None:
+        on_detail_changed()
+
     kind_box.currentTextChanged.connect(partial(on_kind_changed, button_row))
-    detail_edit.currentTextChanged.connect(on_detail_changed)
+    detail_edit.currentTextChanged.connect(detail_changed)
+    interval_spin.valueChanged.connect(interval_changed)
     record_button.recorded.connect(partial(on_recorded, button_row))
     sync_detail_options(button_row, action)
     return button_row

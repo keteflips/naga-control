@@ -8,6 +8,7 @@ from naga_control.ports.forwarding import ForwardingProxy
 from naga_control.ports.hardware import DeviceActionSubmitter
 from naga_control.ports.output import KeyboardOutput, MouseOutput
 from naga_control.service.frame_planner import FramePlanner
+from naga_control.service.key_repeat import KeyRepeatScheduler
 from naga_control.service.source_forwarding import ManagedSource, SourceForwarder
 
 
@@ -29,15 +30,30 @@ class SourceFrameConsumer:
         self._device_actions = device_actions
         self._forwarder = SourceForwarder(source, prepare_proxy, self._release_outputs)
         self._failed = False
+        self._failure_callback: Callable[[BaseException], None] | None = None
+        self._repeats = KeyRepeatScheduler(
+            keyboard,
+            on_failure=self._repeat_failed,
+            key_is_held=planner.key_is_held,
+        )
+
+    def set_failure_callback(self, callback: Callable[[BaseException], None]) -> None:
+        self._failure_callback = callback
 
     def start(self) -> None:
         self._forwarder.start()
+
+    def cancel_repeats(self) -> None:
+        """Stop repeat timers without clearing resolved held actions."""
+        self._repeats.cancel_all()
 
     def consume(self, frame: ParsedFrame) -> None:
         if self._failed:
             return
         try:
             plan = self._planner.plan(frame)
+            if plan.unsafe or plan.cancel_all_repeats:
+                self._repeats.cancel_all()
             if plan.unsafe:
                 self._forwarder.forward(plan)
             for intent in plan.key_intents:
@@ -45,19 +61,33 @@ class SourceFrameConsumer:
             for intent in plan.mouse_button_intents:
                 self._mouse.emit(intent)
             self._forwarder.forward(plan)
+            self._repeats.apply(plan.repeat_changes)
             for intent in plan.device_intents:
                 self._device_actions.submit(intent)
         except Exception:
             self._failed = True
+            self._repeats.stop()
             with suppress(Exception):
                 self._forwarder.stop()
             raise
 
     def stop(self) -> None:
         self._failed = True
+        self._repeats.stop()
         self._forwarder.stop()
 
+    def _repeat_failed(self, error: Exception) -> None:
+        if self._failed:
+            return
+        self._failed = True
+        self._repeats.stop()
+        with suppress(Exception):
+            self._forwarder.stop()
+        if self._failure_callback is not None:
+            self._failure_callback(error)
+
     def _release_outputs(self) -> None:
+        self._repeats.cancel_all()
         first_error: Exception | None = None
         for release in (
             self._planner.release_all,

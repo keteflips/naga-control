@@ -15,6 +15,10 @@ type DeviceActionToken = Literal[
     "scroll_free_spin",
 ]
 
+DEFAULT_REPEAT_INTERVAL_MS = 200
+MIN_REPEAT_INTERVAL_MS = 50
+MAX_REPEAT_INTERVAL_MS = 1000
+
 DEVICE_ACTIONS = frozenset(
     {
         "dpi_stage_up",
@@ -111,6 +115,33 @@ class KeyComboAction:
 
 
 @dataclass(frozen=True, slots=True)
+class RepeatKeyAction:
+    key: str
+    interval_ms: int = DEFAULT_REPEAT_INTERVAL_MS
+    modifiers: tuple[str, ...] = ()
+    kind: Literal["repeat_key"] = field(default="repeat_key", init=False)
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "modifiers", tuple(self.modifiers))
+        if len(set(self.modifiers)) != len(self.modifiers):
+            raise ConfigValidationError("modifiers", "must not contain duplicate key tokens")
+        for modifier in self.modifiers:
+            _validate_token(modifier, "modifiers")
+            if modifier not in MODIFIER_KEYS:
+                raise ConfigValidationError("modifiers", "must contain only modifier key tokens")
+        _validate_output_token(self.key, "key")
+        if self.key in MODIFIER_KEYS:
+            raise ConfigValidationError("key", "must not be a modifier key")
+        if type(self.interval_ms) is not int or not (
+            MIN_REPEAT_INTERVAL_MS <= self.interval_ms <= MAX_REPEAT_INTERVAL_MS
+        ):
+            raise ConfigValidationError(
+                "interval_ms",
+                f"must be an integer from {MIN_REPEAT_INTERVAL_MS} through {MAX_REPEAT_INTERVAL_MS}",
+            )
+
+
+@dataclass(frozen=True, slots=True)
 class MouseButtonAction:
     button: str
     kind: Literal["mouse_button"] = field(default="mouse_button", init=False)
@@ -130,7 +161,9 @@ class DeviceAction:
             raise ConfigValidationError("action", "must be a supported device action token")
 
 
-type Action = DisabledAction | KeyAction | KeyComboAction | MouseButtonAction | DeviceAction
+type Action = (
+    DisabledAction | KeyAction | RepeatKeyAction | KeyComboAction | MouseButtonAction | DeviceAction
+)
 
 
 def _validate_token(value: str, field_path: str) -> None:

@@ -250,6 +250,14 @@ class FirstSliceSession:
     def release_all(self) -> None:
         """Release generated output without tearing down physical forwarding."""
         first_error: Exception | None = None
+        for reader in tuple(self._readers):
+            cancel = getattr(reader, "cancel_repeats", None)
+            if callable(cancel):
+                try:
+                    cancel()
+                except Exception as exc:
+                    if first_error is None:
+                        first_error = exc
         for release in (self._keyboard.release_all, self._mouse.release_all):
             try:
                 release()

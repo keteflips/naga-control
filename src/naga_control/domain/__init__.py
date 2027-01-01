@@ -7,6 +7,7 @@ from naga_control.domain.actions import (
     KeyAction,
     KeyComboAction,
     MouseButtonAction,
+    RepeatKeyAction,
 )
 from naga_control.domain.defaults import default_configuration
 from naga_control.domain.errors import ConfigValidationError
@@ -46,6 +47,7 @@ __all__ = [
     "MouseButtonAction",
     "PowerSettings",
     "Profile",
+    "RepeatKeyAction",
     "ScrollSettings",
     "default_configuration",
 ]

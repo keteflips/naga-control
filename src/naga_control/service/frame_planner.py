@@ -22,6 +22,7 @@ from naga_control.domain.intents import (
     MouseButtonOutputIntent,
 )
 from naga_control.service.action_dispatcher import ActionDispatcher
+from naga_control.service.key_repeat import RepeatChange
 
 logger = logging.getLogger(__name__)
 
@@ -40,6 +41,8 @@ class ForwardingPlan:
     active_abs_values: tuple[tuple[int, int], ...] = ()
     flush_outputs: bool = False
     unsafe: bool = False
+    repeat_changes: tuple[RepeatChange, ...] = ()
+    cancel_all_repeats: bool = False
 
 
 class FramePlanner:
@@ -57,6 +60,9 @@ class FramePlanner:
         """Clear resolved held actions during source or output failure cleanup."""
         return self._dispatcher.release_all()
 
+    def key_is_held(self, key: str) -> bool:
+        return self._dispatcher.key_is_held(key)
+
     def plan(self, frame: ParsedFrame) -> ForwardingPlan:
         logger.debug(
             "frame events=%d controls=%s reset=%s",
@@ -69,11 +75,20 @@ class FramePlanner:
 
         replacements: dict[int, tuple[RawInputEvent, ...]] = {}
         intents: list[ActionIntent] = []
+        repeat_changes: list[RepeatChange] = []
         for control in frame.controls:
             result = self._dispatcher.dispatch(control.control_id, control.value)
             intents.extend(result.intents)
+            repeat_changes.extend(result.repeat_changes)
             if result.unsafe:
-                return self._make_plan(frame, intents, replacements, unsafe=True)
+                return self._make_plan(
+                    frame,
+                    intents,
+                    replacements,
+                    unsafe=True,
+                    repeat_changes=tuple(repeat_changes),
+                    cancel_all_repeats=True,
+                )
 
             replacement = () if result.handled else self._tilt_events(frame, control)
             if replacement is not None:
@@ -81,8 +96,18 @@ class FramePlanner:
                 if control.scan_event_index is not None:
                     replacements[control.scan_event_index] = ()
 
-        intents.extend(self._dispatcher.release_controls(frame.reset_controls))
-        return self._make_plan(frame, intents, replacements)
+        released_intents, released_repeats = self._dispatcher.release_controls_with_repeats(
+            frame.reset_controls
+        )
+        intents.extend(released_intents)
+        repeat_changes.extend(released_repeats)
+        return self._make_plan(
+            frame,
+            intents,
+            replacements,
+            repeat_changes=tuple(repeat_changes),
+            cancel_all_repeats=frame.resync_required,
+        )
 
     def _tilt_events(
         self, frame: ParsedFrame, control: LogicalControlEvent
@@ -101,7 +126,7 @@ class FramePlanner:
         )
 
     def _unsafe_plan(self, frame: ParsedFrame, intents: tuple[ActionIntent, ...]) -> ForwardingPlan:
-        return self._make_plan(frame, intents, {}, unsafe=True)
+        return self._make_plan(frame, intents, {}, unsafe=True, cancel_all_repeats=True)
 
     def _make_plan(
         self,
@@ -110,6 +135,8 @@ class FramePlanner:
         replacements: dict[int, tuple[RawInputEvent, ...]],
         *,
         unsafe: bool = False,
+        repeat_changes: tuple[RepeatChange, ...] = (),
+        cancel_all_repeats: bool = False,
     ) -> ForwardingPlan:
         keys, mouse_buttons, devices = _split_intents(intents)
         events = frame.events
@@ -129,6 +156,8 @@ class FramePlanner:
             active_abs_values=frame.active_abs_values,
             flush_outputs=bool(frame.events) or bool(keys) or bool(mouse_buttons),
             unsafe=unsafe,
+            repeat_changes=repeat_changes,
+            cancel_all_repeats=cancel_all_repeats,
         )
 
 

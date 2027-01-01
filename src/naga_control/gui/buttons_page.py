@@ -15,15 +15,15 @@ from PySide6.QtWidgets import (
 )
 
 from naga_control.config import parse_toml
-from naga_control.domain.actions import Action, KeyAction, KeyComboAction
+from naga_control.domain.actions import Action, KeyAction, KeyComboAction, RepeatKeyAction
 from naga_control.domain.errors import ConfigValidationError
 from naga_control.domain.profiles import Configuration, LogicalControlId
 from naga_control.gui.actions_view import (
     action_for_control,
-    action_kind,
     control_display_name,
     format_action_detail,
     parse_action,
+    row_matches_action,
 )
 from naga_control.gui.buttons_rows import ButtonRow, build_button_row, sync_detail_options
 from naga_control.gui.editors import set_bindings
@@ -229,22 +229,30 @@ class ButtonsPage(QWidget):
         row.kind_box.setFocus()
 
     def _recorded(self, row: ButtonRow, kind: str, detail: str) -> None:
+        if row.selected_kind() == "repeat_key":
+            try:
+                parse_action("repeat_key", detail, row.selected_interval_ms())
+            except (ConfigValidationError, KeyError):
+                return
+            row.detail_edit.setCurrentText(detail)
+            return
         row.kind_box.setCurrentText(kind)
         row.detail_edit.setCurrentText(detail)
 
     def _on_detail_finished(self, row: ButtonRow) -> None:
-        if row.selected_kind() != "key":
+        kind = row.selected_kind()
+        if kind not in ("key", "repeat_key"):
             return
         text = row.selected_detail()
         try:
-            action = parse_action("key", text)
+            action = parse_action(kind, text, row.selected_interval_ms())
         except (ConfigValidationError, KeyError):
             return
-        if isinstance(action, KeyComboAction):
+        if isinstance(action, KeyComboAction) and kind == "key":
             canonical = format_action_detail(action)
             row.kind_box.setCurrentText("key_combo")
             row.detail_edit.setCurrentText(canonical)
-        elif isinstance(action, KeyAction):
+        elif isinstance(action, (KeyAction, KeyComboAction, RepeatKeyAction)):
             canonical = format_action_detail(action)
             if canonical != text:
                 row.detail_edit.setCurrentText(canonical)
@@ -254,19 +262,22 @@ class ButtonsPage(QWidget):
         sync_detail_options(row)
         self._update_dirty()
 
-    def _detail_changed(self, _text: str) -> None:
+    def _detail_changed(self) -> None:
         self._update_dirty()
 
-    def _current_actions(self) -> dict[str, tuple[str, str]]:
-        return {row.control_id: (row.selected_kind(), row.selected_detail()) for row in self.rows}
+    def _current_actions(self) -> dict[str, tuple[str, str, int]]:
+        return {
+            row.control_id: (
+                row.selected_kind(),
+                row.selected_detail(),
+                row.selected_interval_ms(),
+            )
+            for row in self.rows
+        }
 
     def _is_dirty(self) -> bool:
-        for control, (kind, detail) in self._current_actions().items():
-            loaded = self._loaded_actions[control]
-            loaded_kind = action_kind(loaded) if loaded is not None else "passthrough"
-            if kind != loaded_kind:
-                return True
-            if loaded is not None and detail != format_action_detail(loaded):
+        for control, (kind, detail, interval_ms) in self._current_actions().items():
+            if not row_matches_action(kind, detail, interval_ms, self._loaded_actions[control]):
                 return True
         return False
 
@@ -293,13 +304,11 @@ class ButtonsPage(QWidget):
 
     def _replacements(self) -> dict[LogicalControlId, Action | None]:
         replacements: dict[LogicalControlId, Action | None] = {}
-        for control, (kind, detail) in self._current_actions().items():
-            loaded = self._loaded_actions[control]
-            loaded_kind = action_kind(loaded) if loaded is not None else "passthrough"
-            if kind == loaded_kind and (loaded is None or detail == format_action_detail(loaded)):
+        for control, (kind, detail, interval_ms) in self._current_actions().items():
+            if row_matches_action(kind, detail, interval_ms, self._loaded_actions[control]):
                 continue
             replacements[cast(LogicalControlId, control)] = (
-                None if kind == "passthrough" else parse_action(kind, detail)
+                None if kind == "passthrough" else parse_action(kind, detail, interval_ms)
             )
         return replacements
 
@@ -308,13 +317,12 @@ class ButtonsPage(QWidget):
             kind = row.selected_kind()
             detail = row.selected_detail()
             loaded = self._loaded_actions.get(row.control_id)
-            loaded_kind = action_kind(loaded) if loaded is not None else "passthrough"
-            if kind == loaded_kind and (loaded is None or detail == format_action_detail(loaded)):
+            if row_matches_action(kind, detail, row.selected_interval_ms(), loaded):
                 continue
             if kind == "passthrough":
                 continue
             try:
-                parse_action(kind, detail)
+                parse_action(kind, detail, row.selected_interval_ms())
             except (ConfigValidationError, KeyError) as exc:
                 return (row.control_id, kind, detail, exc)
         return None

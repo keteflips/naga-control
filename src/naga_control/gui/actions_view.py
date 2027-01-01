@@ -3,6 +3,7 @@
 from typing import cast
 
 from naga_control.domain.actions import (
+    DEFAULT_REPEAT_INTERVAL_MS,
     DEVICE_ACTIONS,
     MODIFIER_KEYS,
     MOUSE_BUTTONS,
@@ -13,11 +14,20 @@ from naga_control.domain.actions import (
     KeyAction,
     KeyComboAction,
     MouseButtonAction,
+    RepeatKeyAction,
 )
 from naga_control.domain.errors import ConfigValidationError
 from naga_control.domain.profiles import Binding, Bindings, LogicalControlId
 
-ACTION_KINDS = ("passthrough", "disabled", "key", "key_combo", "mouse_button", "device")
+ACTION_KINDS = (
+    "passthrough",
+    "disabled",
+    "key",
+    "repeat_key",
+    "key_combo",
+    "mouse_button",
+    "device",
+)
 
 _LITERAL_KEY_TOKENS: dict[str, str] = {
     "[": "left_brace",
@@ -58,6 +68,8 @@ def action_kind(action: Action) -> str:
         return "disabled"
     if isinstance(action, KeyAction):
         return "key"
+    if isinstance(action, RepeatKeyAction):
+        return "repeat_key"
     if isinstance(action, KeyComboAction):
         return "key_combo"
     if isinstance(action, MouseButtonAction):
@@ -70,6 +82,8 @@ def format_action_detail(action: Action) -> str:
         return ""
     if isinstance(action, KeyAction):
         return action.key
+    if isinstance(action, RepeatKeyAction):
+        return "+".join([*action.modifiers, action.key])
     if isinstance(action, KeyComboAction):
         return "+".join([*action.modifiers, action.key])
     if isinstance(action, MouseButtonAction):
@@ -77,7 +91,23 @@ def format_action_detail(action: Action) -> str:
     return action.action
 
 
-def parse_action(kind: str, detail: str) -> Action:
+def action_interval_ms(action: Action | None) -> int:
+    if isinstance(action, RepeatKeyAction):
+        return action.interval_ms
+    return DEFAULT_REPEAT_INTERVAL_MS
+
+
+def row_matches_action(kind: str, detail: str, interval_ms: int, action: Action | None) -> bool:
+    if action is None:
+        return kind == "passthrough"
+    if kind != action_kind(action) or detail != format_action_detail(action):
+        return False
+    if kind != "repeat_key":
+        return True
+    return isinstance(action, RepeatKeyAction) and interval_ms == action.interval_ms
+
+
+def parse_action(kind: str, detail: str, interval_ms: int = DEFAULT_REPEAT_INTERVAL_MS) -> Action:
     """Build an action from editor widgets, validating through the domain."""
     text = detail.strip()
     if kind == "disabled":
@@ -100,6 +130,18 @@ def parse_action(kind: str, detail: str) -> Action:
                         key=last,
                     )
         return KeyAction(key=_LITERAL_KEY_TOKENS.get(text, text))
+    if kind == "repeat_key":
+        _require(text, "repeat_key")
+        if "+" in text:
+            tokens = [token.strip() for token in text.split("+")]
+            if len(tokens) < 2 or not tokens[-1]:
+                raise ConfigValidationError("repeat_key", "must be a key or modifier chord")
+            modifiers = tuple(tokens[:-1])
+            if any(token not in MODIFIER_KEYS for token in modifiers):
+                raise ConfigValidationError("repeat_key", "must use modifier tokens before the key")
+            key = _LITERAL_KEY_TOKENS.get(tokens[-1], tokens[-1])
+            return RepeatKeyAction(key=key, modifiers=modifiers, interval_ms=interval_ms)
+        return RepeatKeyAction(key=_LITERAL_KEY_TOKENS.get(text, text), interval_ms=interval_ms)
     if kind == "key_combo":
         _require(text, "key combo")
         tokens = [token.strip() for token in text.split("+")]
