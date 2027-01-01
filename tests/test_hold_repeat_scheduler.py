@@ -1,8 +1,8 @@
 import asyncio
 
 from naga_control.domain.intents import KeyOutputIntent
-from naga_control.service.key_repeat import (
-    KeyRepeatScheduler,
+from naga_control.service.hold_repeat import (
+    HoldRepeatScheduler,
     RepeatStart,
     RepeatStop,
 )
@@ -39,7 +39,7 @@ async def test_repeat_waits_for_interval_then_emits_repeat_events() -> None:
     clock = Clock()
     keyboard = Keyboard()
     failures: list[Exception] = []
-    scheduler = KeyRepeatScheduler(keyboard, on_failure=failures.append, clock=clock)
+    scheduler = HoldRepeatScheduler(keyboard, on_failure=failures.append, clock=clock)
     scheduler.apply((RepeatStart("ring_finger", "a", 50),))
 
     scheduler.process_due(0.049)
@@ -62,7 +62,7 @@ async def test_repeat_waits_for_interval_then_emits_repeat_events() -> None:
 async def test_multiple_intervals_cancel_and_stop() -> None:
     clock = Clock()
     keyboard = Keyboard()
-    scheduler = KeyRepeatScheduler(keyboard, on_failure=lambda exc: None, clock=clock)
+    scheduler = HoldRepeatScheduler(keyboard, on_failure=lambda exc: None, clock=clock)
     scheduler.apply(
         (
             RepeatStart("ring_finger", "a", 100),
@@ -94,7 +94,7 @@ async def test_repeat_skips_pulses_while_another_mapping_holds_key() -> None:
     clock = Clock()
     keyboard = Keyboard()
     held = {"a"}
-    scheduler = KeyRepeatScheduler(
+    scheduler = HoldRepeatScheduler(
         keyboard,
         on_failure=lambda exc: None,
         key_is_held=lambda key: key in held,
@@ -115,7 +115,7 @@ async def test_repeat_write_failure_notifies_once_and_clears_jobs() -> None:
     error = OSError("uinput write failed")
     keyboard.error = error
     failures: list[Exception] = []
-    scheduler = KeyRepeatScheduler(keyboard, on_failure=failures.append, clock=clock)
+    scheduler = HoldRepeatScheduler(keyboard, on_failure=failures.append, clock=clock)
     scheduler.apply((RepeatStart("ring_finger", "a", 50),))
 
     scheduler.process_due(0.050)
@@ -136,7 +136,7 @@ async def test_asyncio_timer_emits_repeat_while_held() -> None:
             seen.set()
 
     keyboard.emit = emit  # type: ignore[method-assign]
-    scheduler = KeyRepeatScheduler(keyboard, on_failure=lambda exc: seen.set())
+    scheduler = HoldRepeatScheduler(keyboard, on_failure=lambda exc: seen.set())
     scheduler.apply((RepeatStart("ring_finger", "a", 50),))
     try:
         await asyncio.wait_for(seen.wait(), timeout=1.0)

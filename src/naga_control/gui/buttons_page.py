@@ -15,7 +15,7 @@ from PySide6.QtWidgets import (
 )
 
 from naga_control.config import parse_toml
-from naga_control.domain.actions import Action, KeyAction, KeyComboAction, RepeatKeyAction
+from naga_control.domain.actions import Action, HoldRepeatAction, KeyAction, KeyComboAction
 from naga_control.domain.errors import ConfigValidationError
 from naga_control.domain.profiles import Configuration, LogicalControlId
 from naga_control.gui.actions_view import (
@@ -229,9 +229,9 @@ class ButtonsPage(QWidget):
         row.kind_box.setFocus()
 
     def _recorded(self, row: ButtonRow, kind: str, detail: str) -> None:
-        if row.selected_kind() == "repeat_key":
+        if row.selected_kind() == "hold_repeat":
             try:
-                parse_action("repeat_key", detail, row.selected_interval_ms())
+                parse_action("hold_repeat", detail, row.selected_interval_ms())
             except (ConfigValidationError, KeyError):
                 return
             row.detail_edit.setCurrentText(detail)
@@ -241,7 +241,7 @@ class ButtonsPage(QWidget):
 
     def _on_detail_finished(self, row: ButtonRow) -> None:
         kind = row.selected_kind()
-        if kind not in ("key", "repeat_key"):
+        if kind not in ("key", "hold_repeat"):
             return
         text = row.selected_detail()
         try:
@@ -252,7 +252,7 @@ class ButtonsPage(QWidget):
             canonical = format_action_detail(action)
             row.kind_box.setCurrentText("key_combo")
             row.detail_edit.setCurrentText(canonical)
-        elif isinstance(action, (KeyAction, KeyComboAction, RepeatKeyAction)):
+        elif isinstance(action, (KeyAction, KeyComboAction, HoldRepeatAction)):
             canonical = format_action_detail(action)
             if canonical != text:
                 row.detail_edit.setCurrentText(canonical)

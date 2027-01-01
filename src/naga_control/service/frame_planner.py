@@ -22,7 +22,7 @@ from naga_control.domain.intents import (
     MouseButtonOutputIntent,
 )
 from naga_control.service.action_dispatcher import ActionDispatcher
-from naga_control.service.key_repeat import RepeatChange
+from naga_control.service.hold_repeat import RepeatChange
 
 logger = logging.getLogger(__name__)
 

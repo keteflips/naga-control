@@ -4,10 +4,10 @@ from naga_control.domain.actions import (
     Action,
     DeviceAction,
     DisabledAction,
+    HoldRepeatAction,
     KeyAction,
     KeyComboAction,
     MouseButtonAction,
-    RepeatKeyAction,
 )
 from naga_control.domain.defaults import default_configuration
 from naga_control.domain.errors import ConfigValidationError
@@ -39,6 +39,7 @@ __all__ = [
     "HardwareDpiStage",
     "HardwareIssue",
     "HardwareState",
+    "HoldRepeatAction",
     "KeyAction",
     "KeyComboAction",
     "LightingEffect",
@@ -47,7 +48,6 @@ __all__ = [
     "MouseButtonAction",
     "PowerSettings",
     "Profile",
-    "RepeatKeyAction",
     "ScrollSettings",
     "default_configuration",
 ]

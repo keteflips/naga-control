@@ -8,9 +8,9 @@ from naga_control.domain.actions import (
     Action,
     DeviceAction,
     DisabledAction,
+    HoldRepeatAction,
     KeyAction,
     KeyComboAction,
-    RepeatKeyAction,
 )
 from naga_control.domain.intents import (
     ActionIntent,
@@ -19,7 +19,7 @@ from naga_control.domain.intents import (
     MouseButtonOutputIntent,
 )
 from naga_control.domain.profiles import LogicalControlId, Profile
-from naga_control.service.key_repeat import RepeatChange, RepeatStart, RepeatStop
+from naga_control.service.hold_repeat import RepeatChange, RepeatStart, RepeatStop
 
 
 @dataclass(frozen=True, slots=True)
@@ -102,8 +102,8 @@ class ActionDispatcher:
             return DispatchResult(True, intents)
         if isinstance(action, KeyAction):
             return DispatchResult(True, tuple(self._key_intents(action.key, value)))
-        if isinstance(action, RepeatKeyAction):
-            return self._repeat_result(action, value, control_id)
+        if isinstance(action, HoldRepeatAction):
+            return self._hold_repeat_result(action, value, control_id)
         if isinstance(action, KeyComboAction):
             return DispatchResult(True, tuple(self._combo_intents(action, value)))
         return DispatchResult(True, tuple(self._mouse_intents(action.button, value)))
@@ -117,8 +117,8 @@ class ActionDispatcher:
             return [KeyOutputIntent(key, 2)] if count and key not in MODIFIER_KEYS else []
         return self._release_key(key, count)
 
-    def _repeat_result(
-        self, action: RepeatKeyAction, value: int, control_id: LogicalControlId
+    def _hold_repeat_result(
+        self, action: HoldRepeatAction, value: int, control_id: LogicalControlId
     ) -> DispatchResult:
         if value == 1:
             intents = [

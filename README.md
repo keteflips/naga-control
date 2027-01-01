@@ -5,8 +5,11 @@ Razer Naga V3 Pro, limited to wired `1532:00E7` and HyperSpeed `1532:00E8`.
 It uses OpenRazer for hardware operations plus evdev and uinput for button
 remapping. It is not a generic Razer frontend.
 
-A personal project, built for my own Razer Naga V3 Pro on Linux. Bug
-reports, feedback, and contributions are welcome.
+This is a fork of the original
+[Naga Control](https://github.com/Rainexn0b/naga-control) repository, built for
+my own Razer Naga V3 Pro on Linux. I needed some improvements and additional
+features, so I did a bit of vibecoding to add them—hopefully they are useful to
+others too. Bug reports, feedback, and contributions are welcome.
 
 ![Settings tab with DPI stages, polling rate, scroll behavior, and lighting](assets/screenshots/Settings.png)
 
@@ -23,6 +26,8 @@ reports, feedback, and contributions are welcome.
 
 - Button remapping across the 12-, 6-, and 2-button side plates with manual
   plate selection.
+- Hold-to-repeat actions: keep a mapped button pressed to repeat a key or key
+  combination at an adjustable interval.
 - DPI stages (F13/F14 stage up/down), polling rate, scroll modes, and power
   settings via OpenRazer.
 - Per-zone lighting for the thumb grid, logo, and scroll wheel, exposing only

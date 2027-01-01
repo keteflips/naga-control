@@ -19,7 +19,7 @@ from naga_control.adapters.evdev.frames import (
     RawInputEvent,
 )
 from naga_control.application.remapping import FirstSliceSession
-from naga_control.domain.actions import RepeatKeyAction
+from naga_control.domain.actions import HoldRepeatAction
 from naga_control.domain.defaults import default_configuration
 from naga_control.domain.intents import KeyOutputIntent
 from naga_control.domain.profiles import Binding, Profile, as_logical_control
@@ -51,7 +51,7 @@ def _profile() -> Profile:
             common=(
                 Binding(
                     as_logical_control("ring_finger"),
-                    RepeatKeyAction("a", modifiers=("left_ctrl",), interval_ms=50),
+                    HoldRepeatAction("a", modifiers=("left_ctrl",), interval_ms=50),
                 ),
             ),
         ),

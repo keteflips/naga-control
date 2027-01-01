@@ -1,4 +1,4 @@
-"""Event-loop repetition timers for repeat_key bindings."""
+"""Event-loop repetition timers for hold_repeat bindings."""
 
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ class _RepeatJob:
     next_due: float
 
 
-class KeyRepeatScheduler:
+class HoldRepeatScheduler:
     """Own the bounded repeat timers for one source without per-event tasks."""
 
     def __init__(

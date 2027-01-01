@@ -5,10 +5,10 @@ import tomli_w
 from naga_control.domain.actions import (
     Action,
     DisabledAction,
+    HoldRepeatAction,
     KeyAction,
     KeyComboAction,
     MouseButtonAction,
-    RepeatKeyAction,
 )
 from naga_control.domain.profiles import (
     Binding,
@@ -79,9 +79,9 @@ def _action_data(action: Action) -> dict[str, object]:
         return {"type": "disabled"}
     if isinstance(action, KeyAction):
         return {"type": "key", "key": action.key}
-    if isinstance(action, RepeatKeyAction):
+    if isinstance(action, HoldRepeatAction):
         return {
-            "type": "repeat_key",
+            "type": "hold_repeat",
             "key": action.key,
             "modifiers": list(action.modifiers),
             "interval_ms": action.interval_ms,

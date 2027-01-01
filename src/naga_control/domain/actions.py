@@ -15,9 +15,9 @@ type DeviceActionToken = Literal[
     "scroll_free_spin",
 ]
 
-DEFAULT_REPEAT_INTERVAL_MS = 200
-MIN_REPEAT_INTERVAL_MS = 50
-MAX_REPEAT_INTERVAL_MS = 1000
+DEFAULT_HOLD_REPEAT_INTERVAL_MS = 200
+MIN_HOLD_REPEAT_INTERVAL_MS = 50
+MAX_HOLD_REPEAT_INTERVAL_MS = 1000
 
 DEVICE_ACTIONS = frozenset(
     {
@@ -115,11 +115,11 @@ class KeyComboAction:
 
 
 @dataclass(frozen=True, slots=True)
-class RepeatKeyAction:
+class HoldRepeatAction:
     key: str
-    interval_ms: int = DEFAULT_REPEAT_INTERVAL_MS
+    interval_ms: int = DEFAULT_HOLD_REPEAT_INTERVAL_MS
     modifiers: tuple[str, ...] = ()
-    kind: Literal["repeat_key"] = field(default="repeat_key", init=False)
+    kind: Literal["hold_repeat"] = field(default="hold_repeat", init=False)
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "modifiers", tuple(self.modifiers))
@@ -133,11 +133,11 @@ class RepeatKeyAction:
         if self.key in MODIFIER_KEYS:
             raise ConfigValidationError("key", "must not be a modifier key")
         if type(self.interval_ms) is not int or not (
-            MIN_REPEAT_INTERVAL_MS <= self.interval_ms <= MAX_REPEAT_INTERVAL_MS
+            MIN_HOLD_REPEAT_INTERVAL_MS <= self.interval_ms <= MAX_HOLD_REPEAT_INTERVAL_MS
         ):
             raise ConfigValidationError(
                 "interval_ms",
-                f"must be an integer from {MIN_REPEAT_INTERVAL_MS} through {MAX_REPEAT_INTERVAL_MS}",
+                f"must be an integer from {MIN_HOLD_REPEAT_INTERVAL_MS} through {MAX_HOLD_REPEAT_INTERVAL_MS}",
             )
 
 
@@ -162,7 +162,12 @@ class DeviceAction:
 
 
 type Action = (
-    DisabledAction | KeyAction | RepeatKeyAction | KeyComboAction | MouseButtonAction | DeviceAction
+    DisabledAction
+    | KeyAction
+    | HoldRepeatAction
+    | KeyComboAction
+    | MouseButtonAction
+    | DeviceAction
 )
 
 

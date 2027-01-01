@@ -8,7 +8,7 @@ from naga_control.ports.forwarding import ForwardingProxy
 from naga_control.ports.hardware import DeviceActionSubmitter
 from naga_control.ports.output import KeyboardOutput, MouseOutput
 from naga_control.service.frame_planner import FramePlanner
-from naga_control.service.key_repeat import KeyRepeatScheduler
+from naga_control.service.hold_repeat import HoldRepeatScheduler
 from naga_control.service.source_forwarding import ManagedSource, SourceForwarder
 
 
@@ -31,7 +31,7 @@ class SourceFrameConsumer:
         self._forwarder = SourceForwarder(source, prepare_proxy, self._release_outputs)
         self._failed = False
         self._failure_callback: Callable[[BaseException], None] | None = None
-        self._repeats = KeyRepeatScheduler(
+        self._repeats = HoldRepeatScheduler(
             keyboard,
             on_failure=self._repeat_failed,
             key_is_held=planner.key_is_held,

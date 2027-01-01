@@ -7,13 +7,13 @@ from functools import partial
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QSpinBox, QWidget
 
 from naga_control.domain.actions import (
-    DEFAULT_REPEAT_INTERVAL_MS,
+    DEFAULT_HOLD_REPEAT_INTERVAL_MS,
     DEVICE_ACTIONS,
-    MAX_REPEAT_INTERVAL_MS,
-    MIN_REPEAT_INTERVAL_MS,
+    MAX_HOLD_REPEAT_INTERVAL_MS,
+    MIN_HOLD_REPEAT_INTERVAL_MS,
     MOUSE_BUTTONS,
     Action,
-    RepeatKeyAction,
+    HoldRepeatAction,
 )
 from naga_control.gui.actions_view import (
     ACTION_KINDS,
@@ -63,20 +63,20 @@ def sync_detail_options(row: ButtonRow, action: Action | None = None) -> None:
         row.detail_edit.addItems(items)
         if action is not None:
             row.detail_edit.setCurrentText(format_action_detail(action))
-        if kind == "repeat_key":
+        if kind == "hold_repeat":
             value = (
                 action.interval_ms
-                if isinstance(action, RepeatKeyAction)
-                else DEFAULT_REPEAT_INTERVAL_MS
+                if isinstance(action, HoldRepeatAction)
+                else DEFAULT_HOLD_REPEAT_INTERVAL_MS
             )
             row.interval_spin.setValue(value)
     finally:
         row.detail_edit.blockSignals(False)
         row.interval_spin.blockSignals(False)
     row.detail_edit.setEnabled(kind not in ("disabled", "passthrough"))
-    row.interval_spin.setVisible(kind == "repeat_key")
-    row.interval_spin.setEnabled(kind == "repeat_key")
-    row.record_button.setVisible(kind in ("key", "repeat_key", "key_combo"))
+    row.interval_spin.setVisible(kind == "hold_repeat")
+    row.interval_spin.setEnabled(kind == "hold_repeat")
+    row.record_button.setVisible(kind in ("key", "hold_repeat", "key_combo"))
 
 
 def build_button_row(
@@ -96,7 +96,7 @@ def build_button_row(
     detail_edit.setEditable(True)
     detail_edit.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
     interval_spin = QSpinBox()
-    interval_spin.setRange(MIN_REPEAT_INTERVAL_MS, MAX_REPEAT_INTERVAL_MS)
+    interval_spin.setRange(MIN_HOLD_REPEAT_INTERVAL_MS, MAX_HOLD_REPEAT_INTERVAL_MS)
     interval_spin.setSingleStep(50)
     interval_spin.setSuffix(" ms")
     interval_spin.setValue(action_interval_ms(action))

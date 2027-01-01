@@ -18,6 +18,13 @@ installing or upgrading.
 
 ### Fixed
 
+## [0.6.4] - 2027-01-01
+
+### Added
+
+- Hold-to-repeat button actions repeat a key or modifier combination at an
+  adjustable interval while the mapped button is held.
+
 ## [0.6.3] - 2026-12-28
 
 Stable release. Use the [standard installer](README.md#recommended-stable-release)

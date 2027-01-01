@@ -3,17 +3,17 @@ from collections.abc import Mapping
 from typing import Literal, cast
 
 from naga_control.domain.actions import (
-    DEFAULT_REPEAT_INTERVAL_MS,
-    MAX_REPEAT_INTERVAL_MS,
-    MIN_REPEAT_INTERVAL_MS,
+    DEFAULT_HOLD_REPEAT_INTERVAL_MS,
+    MAX_HOLD_REPEAT_INTERVAL_MS,
+    MIN_HOLD_REPEAT_INTERVAL_MS,
     Action,
     DeviceAction,
     DeviceActionToken,
     DisabledAction,
+    HoldRepeatAction,
     KeyAction,
     KeyComboAction,
     MouseButtonAction,
-    RepeatKeyAction,
 )
 from naga_control.domain.errors import ConfigValidationError
 from naga_control.domain.hardware import DeviceMode
@@ -138,7 +138,7 @@ def _parse_action(value: object, path: str) -> Action:
     allowed_fields = {
         "disabled": {"type"},
         "key": {"type", "key"},
-        "repeat_key": {"type", "key", "modifiers", "interval_ms"},
+        "hold_repeat": {"type", "key", "modifiers", "interval_ms"},
         "key_combo": {"type", "modifiers", "key"},
         "mouse_button": {"type", "button"},
         "device": {"type", "action"},
@@ -146,11 +146,11 @@ def _parse_action(value: object, path: str) -> Action:
     if action_type not in allowed_fields:
         raise ConfigValidationError(f"{path}.type", "must be a supported action type")
     optional_fields: frozenset[str] = (
-        frozenset(("modifiers", "interval_ms")) if action_type == "repeat_key" else frozenset()
+        frozenset(("modifiers", "interval_ms")) if action_type == "hold_repeat" else frozenset()
     )
     _fields(table, allowed_fields[action_type], path, optional=optional_fields)
-    if action_type == "repeat_key":
-        return _parse_repeat_key(table, path)
+    if action_type == "hold_repeat":
+        return _parse_hold_repeat(table, path)
     try:
         if action_type == "disabled":
             return DisabledAction()
@@ -175,7 +175,7 @@ def _parse_action(value: object, path: str) -> Action:
         raise ConfigValidationError(f"{path}.{exc.field_path}", exc.message) from exc
 
 
-def _parse_repeat_key(table: Mapping[str, object], path: str) -> RepeatKeyAction:
+def _parse_hold_repeat(table: Mapping[str, object], path: str) -> HoldRepeatAction:
     key = _string(_required(table, "key", path), f"{path}.key")
     modifiers = tuple(
         _string(item, f"{path}.modifiers[{index}]")
@@ -185,14 +185,14 @@ def _parse_repeat_key(table: Mapping[str, object], path: str) -> RepeatKeyAction
         _integer(
             table["interval_ms"],
             f"{path}.interval_ms",
-            MIN_REPEAT_INTERVAL_MS,
-            MAX_REPEAT_INTERVAL_MS,
+            MIN_HOLD_REPEAT_INTERVAL_MS,
+            MAX_HOLD_REPEAT_INTERVAL_MS,
         )
         if "interval_ms" in table
-        else DEFAULT_REPEAT_INTERVAL_MS
+        else DEFAULT_HOLD_REPEAT_INTERVAL_MS
     )
     try:
-        return RepeatKeyAction(key=key, modifiers=modifiers, interval_ms=interval_ms)
+        return HoldRepeatAction(key=key, modifiers=modifiers, interval_ms=interval_ms)
     except ConfigValidationError as exc:
         raise ConfigValidationError(f"{path}.{exc.field_path}", exc.message) from exc
 
