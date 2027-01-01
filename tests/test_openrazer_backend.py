@@ -28,7 +28,9 @@ class FakeDevice:
         self._failing = failing
         self.max_dpi = 50000
         self._scroll_acceleration = True
+        self._scroll_acceleration_level = 2
         self._scroll_smart_reel = False
+        self._scroll_smart_reel_level = 2
         self.battery_level = 88.0
         self.is_charging = False
         self.firmware_version = "v1.0"
@@ -40,7 +42,9 @@ class FakeDevice:
         self.idle_writes: list[int] = []
         self.threshold_writes: list[int] = []
         self.acceleration_writes: list[bool] = []
+        self.acceleration_level_writes: list[int] = []
         self.smart_reel_writes: list[bool] = []
+        self.smart_reel_level_writes: list[int] = []
 
     def __getattribute__(self, name: str) -> object:
         missing = object.__getattribute__(self, "_missing") if name != "_missing" else None
@@ -89,6 +93,15 @@ class FakeDevice:
         self._scroll_acceleration = value
 
     @property
+    def scroll_acceleration_level(self) -> int:
+        return self._scroll_acceleration_level
+
+    @scroll_acceleration_level.setter
+    def scroll_acceleration_level(self, value: int) -> None:
+        self.acceleration_level_writes.append(value)
+        self._scroll_acceleration_level = value
+
+    @property
     def scroll_smart_reel(self) -> bool:
         return self._scroll_smart_reel
 
@@ -96,6 +109,15 @@ class FakeDevice:
     def scroll_smart_reel(self, value: bool) -> None:
         self.smart_reel_writes.append(value)
         self._scroll_smart_reel = value
+
+    @property
+    def scroll_smart_reel_level(self) -> int:
+        return self._scroll_smart_reel_level
+
+    @scroll_smart_reel_level.setter
+    def scroll_smart_reel_level(self, value: int) -> None:
+        self.smart_reel_level_writes.append(value)
+        self._scroll_smart_reel_level = value
 
     def set_idle_time(self, seconds: int) -> None:
         self.idle_writes.append(seconds)
@@ -161,7 +183,9 @@ def test_apply_profile_settings_writes_every_step_and_collects_partial_failures(
         (2, ((800, 800), (1600, 1600), (2400, 2400), (3200, 3200), (5000, 5000)))
     ]
     assert device.acceleration_writes == [False]
+    assert device.acceleration_level_writes == [2]
     assert device.smart_reel_writes == [False]
+    assert device.smart_reel_level_writes == [2]
     assert device.idle_writes == [300]
     assert device.threshold_writes == [20]
     assert device.poll_rate == 1000

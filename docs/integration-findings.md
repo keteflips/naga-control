@@ -189,13 +189,19 @@ setScrollMode(y)
 getScrollModeOptions() -> as
 getScrollAcceleration() -> b
 setScrollAcceleration(b)
+getScrollAccelerationLevel() -> y
+setScrollAccelerationLevel(y)
 getScrollSmartReel() -> b
 setScrollSmartReel(b)
+getScrollSmartReelLevel() -> y
+setScrollSmartReelLevel(y)
 ```
 
 Mode values are `0=tactile`, `1=free_spin`, and `2=precision_tactile`.
-Acceleration and Smart Reel are Boolean in the current backend; no tunable
-parameters are exposed.
+Acceleration and Smart Reel remain Boolean switches; their levels are integers
+`0..4` exposed by the modified OpenRazer fork (`keteflips/openrazer`, branch
+`scroll-level-controls`). Naga Control requires those level capabilities for
+the Naga V3 Pro backend.
 
 ### Lighting
 

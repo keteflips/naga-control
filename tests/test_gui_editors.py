@@ -142,13 +142,15 @@ def test_set_scroll_and_power_round_trip() -> None:
     document = _document()
     profile_id = parse_toml(document).active_profile
 
-    scrolled = set_scroll(document, profile_id, "free_spin", True, True)
+    scrolled = set_scroll(document, profile_id, "free_spin", True, True, 4, 1)
     profile = parse_toml(scrolled).profile(profile_id)
-    assert (profile.scroll.mode, profile.scroll.acceleration, profile.scroll.smart_reel) == (
-        "free_spin",
-        True,
-        True,
-    )
+    assert (
+        profile.scroll.mode,
+        profile.scroll.acceleration,
+        profile.scroll.acceleration_level,
+        profile.scroll.smart_reel,
+        profile.scroll.smart_reel_level,
+    ) == ("free_spin", True, 4, True, 1)
 
     powered = set_power(document, profile_id, 300, 15)
     profile = parse_toml(powered).profile(profile_id)
@@ -166,6 +168,10 @@ def test_set_scroll_rejects_invalid_modes_through_the_domain() -> None:
 
     with pytest.raises(ConfigValidationError):
         set_scroll(document, profile_id, cast(ScrollMode, "wild"), False, False)
+    with pytest.raises(ConfigValidationError):
+        set_scroll(document, profile_id, "tactile", False, False, 5, 2)
+    with pytest.raises(ConfigValidationError):
+        set_scroll(document, profile_id, "tactile", False, False, 2, -1)
 
 
 def test_set_lighting_replaces_all_zones() -> None:

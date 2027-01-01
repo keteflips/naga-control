@@ -260,6 +260,8 @@ class MainWindow(QMainWindow):
         mode: ScrollMode | None,
         acceleration: bool | None,
         smart_reel: bool | None,
+        acceleration_level: int | None,
+        smart_reel_level: int | None,
     ) -> None:
         document = self.model.configuration_document
         if (
@@ -314,6 +316,10 @@ class MainWindow(QMainWindow):
                 mode if mode is not None else current.mode,
                 acceleration if acceleration is not None else current.acceleration,
                 smart_reel if smart_reel is not None else current.smart_reel,
+                acceleration_level
+                if acceleration_level is not None
+                else current.acceleration_level,
+                smart_reel_level if smart_reel_level is not None else current.smart_reel_level,
             )
         except ConfigValidationError:
             self.model.set_apply_status("Invalid scroll settings")

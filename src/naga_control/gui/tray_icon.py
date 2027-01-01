@@ -97,7 +97,9 @@ class TrayIcon(QObject):
         *,
         toggle_window: Callable[[], None],
         select_profile: Callable[[str], None],
-        change_scroll: Callable[[ScrollMode | None, bool | None, bool | None], None],
+        change_scroll: Callable[
+            [ScrollMode | None, bool | None, bool | None, int | None, int | None], None
+        ],
         quit_app: Callable[[], None],
     ) -> None:
         super().__init__()
@@ -222,6 +224,8 @@ class TrayIcon(QObject):
         mode: ScrollMode | None = None,
         acceleration: bool | None = None,
         smart_reel: bool | None = None,
+        acceleration_level: int | None = None,
+        smart_reel_level: int | None = None,
     ) -> None:
         document = self.model.configuration_document
         try:
@@ -234,8 +238,15 @@ class TrayIcon(QObject):
                 (mode is not None and mode != current.mode)
                 or (acceleration is not None and acceleration != current.acceleration)
                 or (smart_reel is not None and smart_reel != current.smart_reel)
+                or (
+                    acceleration_level is not None
+                    and acceleration_level != current.acceleration_level
+                )
+                or (smart_reel_level is not None and smart_reel_level != current.smart_reel_level)
             ):
-                self._change_scroll(mode, acceleration, smart_reel)
+                self._change_scroll(
+                    mode, acceleration, smart_reel, acceleration_level, smart_reel_level
+                )
         self._update_scroll()
 
     def _update_scroll(self) -> None:
@@ -267,10 +278,14 @@ class TrayIcon(QObject):
         )
         acceleration = observed.scroll_acceleration if observed is not None else None
         smart_reel = observed.scroll_smart_reel if observed is not None else None
+        acceleration_level = observed.scroll_acceleration_level if observed is not None else None
+        smart_reel_level = observed.scroll_smart_reel_level if observed is not None else None
         self.observed_scroll_action.setToolTip(
             "Observed hardware: "
-            + f"acceleration {self._observed_flag(acceleration)}, "
-            + f"Smart Reel {self._observed_flag(smart_reel)}"
+            + f"acceleration {self._observed_flag(acceleration)} "
+            + f"(level {self._observed_level(acceleration_level)}), "
+            + f"Smart Reel {self._observed_flag(smart_reel)} "
+            + f"(level {self._observed_level(smart_reel_level)})"
         )
         failures = (
             [
@@ -292,6 +307,10 @@ class TrayIcon(QObject):
     @staticmethod
     def _observed_flag(value: bool | None) -> str:
         return "unknown" if value is None else "on" if value else "off"
+
+    @staticmethod
+    def _observed_level(value: int | None) -> str:
+        return "unknown" if value is None else str(value)
 
     def _profile_requested(self, profile_id: str) -> None:
         document = self.model.configuration_document

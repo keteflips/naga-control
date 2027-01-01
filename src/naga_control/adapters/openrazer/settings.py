@@ -19,7 +19,9 @@ class _MutableSettingsClient(Protocol):
     dpi_stages: object
     scroll_mode: object
     scroll_acceleration: object
+    scroll_acceleration_level: object
     scroll_smart_reel: object
+    scroll_smart_reel_level: object
     poll_rate: int
 
     def set_idle_time(self, seconds: int) -> None: ...
@@ -41,8 +43,18 @@ def apply_steps(client: object, profile: Profile) -> tuple[SettingsFailure, ...]
             lambda: setattr(mutable, "scroll_acceleration", profile.scroll.acceleration),
         ),
         (
+            "scroll_acceleration_level",
+            lambda: setattr(
+                mutable, "scroll_acceleration_level", profile.scroll.acceleration_level
+            ),
+        ),
+        (
             "scroll_smart_reel",
             lambda: setattr(mutable, "scroll_smart_reel", profile.scroll.smart_reel),
+        ),
+        (
+            "scroll_smart_reel_level",
+            lambda: setattr(mutable, "scroll_smart_reel_level", profile.scroll.smart_reel_level),
         ),
         ("idle_seconds", lambda: mutable.set_idle_time(profile.power.idle_seconds)),
         (

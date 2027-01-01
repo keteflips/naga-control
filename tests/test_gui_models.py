@@ -46,7 +46,8 @@ def test_parse_snapshot_reads_optional_observed_values() -> None:
         '{"status":"available","generation":6,"transport":"wired","error":null,'
         '"settings_failures":["scroll_mode: boom"],'
         '"observed":{"dpi":[1600,1600],"active_dpi_stage":2,"scroll_mode":"tactile",'
-        '"scroll_acceleration":false,"scroll_smart_reel":true,'
+        '"scroll_acceleration":false,"scroll_acceleration_level":4,'
+        '"scroll_smart_reel":true,"scroll_smart_reel_level":1,'
         '"poll_rate":500,"battery_percent":88.0,"charging":false,"firmware_version":"v1.0"}}'
     )
 
@@ -55,7 +56,9 @@ def test_parse_snapshot_reads_optional_observed_values() -> None:
     assert observed.active_dpi_stage == 2
     assert observed.scroll_mode == "tactile"
     assert observed.scroll_acceleration is False
+    assert observed.scroll_acceleration_level == 4
     assert observed.scroll_smart_reel is True
+    assert observed.scroll_smart_reel_level == 1
     assert observed.poll_rate == 500
     assert observed.battery_percent == 88.0
     assert observed.charging is False
@@ -73,7 +76,9 @@ def test_parse_snapshot_defaults_observed_when_absent() -> None:
 
     assert view.observed.dpi is None
     assert view.observed.scroll_acceleration is None
+    assert view.observed.scroll_acceleration_level is None
     assert view.observed.scroll_smart_reel is None
+    assert view.observed.scroll_smart_reel_level is None
     assert view.observed.settings_failures == ()
 
 

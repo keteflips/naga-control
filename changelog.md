@@ -14,7 +14,14 @@ installing or upgrading.
 
 ### Added
 
+- Five-level scroll acceleration strength and Smart Reel trigger sensitivity,
+  persisted in profiles, exposed in the Settings UI, applied through the
+  hardware backend, and reported in hardware snapshots.
+
 ### Changed
+
+- The Naga V3 Pro backend now requires the companion modified OpenRazer fork's
+  scroll acceleration and Smart Reel level capabilities.
 
 ### Fixed
 

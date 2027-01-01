@@ -55,14 +55,19 @@ def test_saved_checks_and_observation_are_independent_and_read_only(
     assert not tray.acceleration_action.isChecked()
     assert not tray.smart_reel_action.isChecked()
     assert tray.observed_scroll_action.text() == "Observed mode: unknown"
-    assert "acceleration unknown, Smart Reel unknown" in tray.observed_scroll_action.toolTip()
+    assert (
+        "acceleration unknown (level unknown), Smart Reel unknown (level unknown)"
+        in tray.observed_scroll_action.toolTip()
+    )
     assert not tray.scroll_failure_action.isVisible()
 
     before = client.document
     client.snapshot["observed"] = {
         "scroll_mode": "free_spin",
         "scroll_acceleration": True,
+        "scroll_acceleration_level": 4,
         "scroll_smart_reel": False,
+        "scroll_smart_reel_level": 1,
     }
     client.snapshot["settings_failures"] = ["dpi: failed", "scroll_mode: timeout"]
     sync_run(widget.presenter.refresh)
@@ -71,7 +76,10 @@ def test_saved_checks_and_observation_are_independent_and_read_only(
     tray.scroll_menu.aboutToShow.emit()
     assert _checked(tray) == ["tactile"]
     assert tray.observed_scroll_action.text() == "Observed mode: Free spin"
-    assert "acceleration on, Smart Reel off" in tray.observed_scroll_action.toolTip()
+    assert (
+        "acceleration on (level 4), Smart Reel off (level 1)"
+        in tray.observed_scroll_action.toolTip()
+    )
     assert tray.scroll_failure_action.isVisible()
     assert "scroll_mode: timeout" in tray.scroll_failure_action.text()
     assert "dpi: failed" not in tray.scroll_failure_action.text()
@@ -167,7 +175,11 @@ def test_saved_scroll_with_hardware_failure_keeps_desired_and_observed_separate(
     tray = _tray(widget)
     tray.scroll_actions["free_spin"].trigger()
     qapp.processEvents()
-    client.snapshot["observed"] = {"scroll_mode": "tactile", "scroll_acceleration": False}
+    client.snapshot["observed"] = {
+        "scroll_mode": "tactile",
+        "scroll_acceleration": False,
+        "scroll_acceleration_level": 2,
+    }
     client.snapshot["settings_failures"] = ["scroll_mode: device asleep"]
     sync_run(widget.presenter.refresh)
     qapp.processEvents()
@@ -198,6 +210,33 @@ def test_unavailable_scroll_menu_ignores_programmatic_requests(
     assert _checked(tray) == ([] if invalid else ["tactile"])
     assert not tray.acceleration_action.isChecked()
     assert not tray.smart_reel_action.isChecked()
+
+
+@pytest.mark.parametrize("field", ["acceleration_level", "smart_reel_level"])
+def test_scroll_level_request_saves_only_that_level(
+    qapp: QApplication, window: tuple[MainWindow, ScrollClient], field: str
+) -> None:
+    widget, client = window
+    tray = _tray(widget)
+    before = parse_toml(client.document)
+    if field == "acceleration_level":
+        tray._scroll_requested(acceleration_level=4)  # pyright: ignore[reportPrivateUsage]
+    else:
+        tray._scroll_requested(smart_reel_level=4)  # pyright: ignore[reportPrivateUsage]
+    qapp.processEvents()
+    assert len(client.applied) == 1
+    after = parse_toml(client.applied[0][1])
+    profiles = dict(before.profiles)
+    scroll = profiles["first"].scroll
+    profiles["first"] = replace(
+        profiles["first"],
+        scroll=replace(
+            scroll,
+            acceleration_level=4 if field == "acceleration_level" else scroll.acceleration_level,
+            smart_reel_level=4 if field == "smart_reel_level" else scroll.smart_reel_level,
+        ),
+    )
+    assert after == replace(before, revision=before.revision + 1, profiles=tuple(profiles.items()))
 
 
 @pytest.mark.parametrize("failure", [None, "stale", "offline"])

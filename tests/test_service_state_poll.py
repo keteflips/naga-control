@@ -29,7 +29,9 @@ class Worker:
             scroll_mode="tactile",
             scroll_mode_options=("tactile", "free_spin", "precision_tactile"),
             scroll_acceleration=False,
+            scroll_acceleration_level=2,
             scroll_smart_reel=False,
+            scroll_smart_reel_level=2,
             battery_percent=90.0,
         )
 
@@ -46,7 +48,9 @@ class Worker:
             scroll_mode="tactile",
             scroll_mode_options=("tactile", "free_spin", "precision_tactile"),
             scroll_acceleration=False,
+            scroll_acceleration_level=2,
             scroll_smart_reel=False,
+            scroll_smart_reel_level=2,
             battery_percent=90.0,
         )
 
@@ -68,7 +72,9 @@ class Worker:
             scroll_mode="tactile",
             scroll_mode_options=("tactile", "free_spin", "precision_tactile"),
             scroll_acceleration=False,
+            scroll_acceleration_level=2,
             scroll_smart_reel=False,
+            scroll_smart_reel_level=2,
         ), ()
 
     async def stop(self) -> None:
@@ -113,7 +119,9 @@ async def _exercise_state_poll() -> None:
         scroll_mode="tactile",
         scroll_mode_options=("tactile", "free_spin", "precision_tactile"),
         scroll_acceleration=False,
+        scroll_acceleration_level=2,
         scroll_smart_reel=False,
+        scroll_smart_reel_level=2,
         battery_percent=41.0,
     )
     await asyncio.sleep(0.08)

@@ -19,8 +19,10 @@ from naga_control.domain.errors import ConfigValidationError
 from naga_control.domain.hardware import DeviceMode
 from naga_control.domain.profiles import (
     COMMON_CONTROL_IDS,
+    DEFAULT_SCROLL_ASSIST_LEVEL,
     PLATE_CONTROL_IDS,
     PROFILE_ID_RE,
+    SCROLL_ASSIST_MAX_LEVEL,
     Binding,
     Bindings,
     Configuration,
@@ -223,7 +225,12 @@ def _parse_stage(value: object, path: str) -> DpiStage:
 
 def _parse_scroll(value: object, path: str) -> ScrollSettings:
     table = _table(value, path)
-    _fields(table, {"mode", "acceleration", "smart_reel"}, path)
+    _fields(
+        table,
+        {"mode", "acceleration", "smart_reel", "acceleration_level", "smart_reel_level"},
+        path,
+        optional=frozenset(("acceleration_level", "smart_reel_level")),
+    )
     mode = _string(_required(table, "mode", path), f"{path}.mode")
     if mode not in {"tactile", "free_spin", "precision_tactile"}:
         raise ConfigValidationError(
@@ -233,7 +240,15 @@ def _parse_scroll(value: object, path: str) -> ScrollSettings:
         cast(Literal["tactile", "free_spin", "precision_tactile"], mode),
         _boolean(_required(table, "acceleration", path), f"{path}.acceleration"),
         _boolean(_required(table, "smart_reel", path), f"{path}.smart_reel"),
+        _parse_scroll_level(table, path, "acceleration_level"),
+        _parse_scroll_level(table, path, "smart_reel_level"),
     )
+
+
+def _parse_scroll_level(table: Mapping[str, object], path: str, key: str) -> int:
+    if key not in table:
+        return DEFAULT_SCROLL_ASSIST_LEVEL
+    return _integer(table[key], f"{path}.{key}", 0, SCROLL_ASSIST_MAX_LEVEL)
 
 
 def _parse_lighting(value: object, path: str) -> LightingSettings:

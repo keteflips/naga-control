@@ -42,7 +42,9 @@ class FakeClient:
         self.dpi_stages: object = ()
         self.scroll_mode: object = 0
         self.scroll_acceleration = True
+        self.scroll_acceleration_level = 2
         self.scroll_smart_reel = True
+        self.scroll_smart_reel_level = 2
         self.poll_rate = 1000
         self.brightness = 0.0
         self.fx = _FakeFx(self.calls)
@@ -72,6 +74,8 @@ def test_every_step_writes_the_desired_profile_values() -> None:
         logo=LightingZone(40, LightingEffect("wave", direction="left")),
         scroll_wheel=LightingZone(20, LightingEffect("breathing", (0, 0, 255))),
         poll_rate=500,
+        acceleration_level=4,
+        smart_reel_level=1,
     )
 
     failures = apply_steps(client, profile)
@@ -82,6 +86,8 @@ def test_every_step_writes_the_desired_profile_values() -> None:
         ((800, 800), (1600, 1600), (2400, 2400), (3200, 3200), (5000, 5000)),
     )
     assert client.scroll_mode == 0
+    assert client.scroll_acceleration_level == 4
+    assert client.scroll_smart_reel_level == 1
     assert client.poll_rate == 500
     assert client.idle == [300]
     assert client.threshold == [20]
@@ -130,11 +136,18 @@ def _profile(
     logo: LightingZone | None = None,
     scroll_wheel: LightingZone | None = None,
     poll_rate: int = 1000,
+    acceleration_level: int = 2,
+    smart_reel_level: int = 2,
 ) -> Profile:
     base = default_configuration().profile("default")
     green = LightingZone(100, LightingEffect("static", (0, 255, 0)))
     return replace(
         base,
+        scroll=replace(
+            base.scroll,
+            acceleration_level=acceleration_level,
+            smart_reel_level=smart_reel_level,
+        ),
         lighting=replace(
             base.lighting,
             thumb_grid=thumb_grid or green,

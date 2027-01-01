@@ -14,7 +14,9 @@ class ObservedView:
     active_dpi_stage: int | None = None
     scroll_mode: str | None = None
     scroll_acceleration: bool | None = None
+    scroll_acceleration_level: int | None = None
     scroll_smart_reel: bool | None = None
+    scroll_smart_reel_level: int | None = None
     poll_rate: int | None = None
     battery_percent: float | None = None
     charging: bool | None = None
@@ -47,7 +49,9 @@ def parse_snapshot(document: str) -> ServiceSnapshotView:
         active_dpi_stage=_optional_int(raw_observed.get("active_dpi_stage")),
         scroll_mode=_optional_str(raw_observed.get("scroll_mode")),
         scroll_acceleration=_optional_bool(raw_observed.get("scroll_acceleration")),
+        scroll_acceleration_level=_optional_level(raw_observed.get("scroll_acceleration_level")),
         scroll_smart_reel=_optional_bool(raw_observed.get("scroll_smart_reel")),
+        scroll_smart_reel_level=_optional_level(raw_observed.get("scroll_smart_reel_level")),
         poll_rate=_optional_int(raw_observed.get("poll_rate")),
         battery_percent=_optional_float(raw_observed.get("battery_percent")),
         charging=_optional_bool(raw_observed.get("charging")),
@@ -85,6 +89,12 @@ def _optional_float(value: object) -> float | None:
 
 def _optional_bool(value: object) -> bool | None:
     return value if isinstance(value, bool) else None
+
+
+def _optional_level(value: object) -> int | None:
+    if isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= 4:
+        return value
+    return None
 
 
 def _optional_pair(value: object) -> tuple[int, int] | None:

@@ -8,6 +8,7 @@ from naga_control.domain.actions import Action
 from naga_control.domain.errors import ConfigValidationError
 from naga_control.domain.profiles import (
     COMMON_CONTROL_IDS,
+    DEFAULT_SCROLL_ASSIST_LEVEL,
     PLATE_CONTROL_IDS,
     Binding,
     Bindings,
@@ -133,13 +134,21 @@ def set_scroll(
     mode: ScrollMode,
     acceleration: bool,
     smart_reel: bool,
+    acceleration_level: int = DEFAULT_SCROLL_ASSIST_LEVEL,
+    smart_reel_level: int = DEFAULT_SCROLL_ASSIST_LEVEL,
 ) -> str:
     """Replace the scroll settings of one profile, validating through the domain."""
 
     def transform(profile: Profile) -> Profile:
         return replace(
             profile,
-            scroll=ScrollSettings(mode=mode, acceleration=acceleration, smart_reel=smart_reel),
+            scroll=ScrollSettings(
+                mode=mode,
+                acceleration=acceleration,
+                smart_reel=smart_reel,
+                acceleration_level=acceleration_level,
+                smart_reel_level=smart_reel_level,
+            ),
         )
 
     return edit_profile(document, profile_id, transform)

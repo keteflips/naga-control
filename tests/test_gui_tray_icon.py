@@ -79,7 +79,7 @@ def _tray(qapp: QApplication, model: ServiceModel) -> TrayIcon:
         model,
         toggle_window=lambda: toggles.append(True),
         select_profile=lambda _profile_id: None,
-        change_scroll=lambda _mode, _acceleration, _smart_reel: None,
+        change_scroll=lambda _mode, _acceleration, _smart_reel, _a_level, _r_level: None,
         quit_app=lambda: None,
     )
     return tray

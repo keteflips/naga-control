@@ -38,6 +38,8 @@ def test_defaults_are_complete_and_immutable() -> None:
     ]
     assert profile.dpi.active_stage == 2
     assert profile.scroll.mode == "tactile"
+    assert profile.scroll.acceleration_level == 2
+    assert profile.scroll.smart_reel_level == 2
     assert profile.power.idle_seconds == 300
     with pytest.raises(FrozenInstanceError):
         profile.power.idle_seconds = 60  # type: ignore[misc]
@@ -145,6 +147,30 @@ def test_poll_rate_defaults_when_missing_and_round_trips_when_present() -> None:
 
     profile["poll_rate"] = 333
     with pytest.raises(ConfigValidationError, match="poll_rate"):
+        parse_toml(tomli_w.dumps(data))
+
+
+def test_scroll_assist_levels_default_for_legacy_toml_and_round_trip() -> None:
+    data = to_toml_data(default_configuration())
+    scroll = cast(dict[str, object], _profile_data(data)["scroll"])
+    del scroll["acceleration_level"]
+    del scroll["smart_reel_level"]
+
+    parsed = parse_toml(tomli_w.dumps(data))
+
+    assert parsed.profile("default").scroll.acceleration_level == 2
+    assert parsed.profile("default").scroll.smart_reel_level == 2
+    assert to_toml_data(parsed) == to_toml_data(default_configuration())
+
+    scroll["acceleration_level"] = 4
+    scroll["smart_reel_level"] = 0
+    updated = parse_toml(tomli_w.dumps(data))
+    assert updated.profile("default").scroll.acceleration_level == 4
+    assert updated.profile("default").scroll.smart_reel_level == 0
+    assert parse_toml(dump_toml(updated)) == updated
+
+    scroll["smart_reel_level"] = 5
+    with pytest.raises(ConfigValidationError, match="smart_reel_level"):
         parse_toml(tomli_w.dumps(data))
 
 

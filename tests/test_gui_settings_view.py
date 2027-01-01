@@ -70,6 +70,8 @@ def test_zone_and_power_helpers_read_the_domain() -> None:
         profile.scroll.mode,
         profile.scroll.acceleration,
         profile.scroll.smart_reel,
+        profile.scroll.acceleration_level,
+        profile.scroll.smart_reel_level,
     )
     assert power_values(profile) == (
         profile.power.idle_seconds,

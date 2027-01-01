@@ -32,7 +32,9 @@ def adopt_observed_settings(
         not state.dpi_stages
         or state.scroll_mode is None
         or state.scroll_acceleration is None
+        or state.scroll_acceleration_level is None
         or state.scroll_smart_reel is None
+        or state.scroll_smart_reel_level is None
     ):
         return None
     dpi = DpiSettings(
@@ -43,6 +45,8 @@ def adopt_observed_settings(
         mode=state.scroll_mode,
         acceleration=state.scroll_acceleration,
         smart_reel=state.scroll_smart_reel,
+        acceleration_level=state.scroll_acceleration_level,
+        smart_reel_level=state.scroll_smart_reel_level,
     )
     profiles = tuple(
         (identifier, replace(profile, dpi=dpi, scroll=scroll))

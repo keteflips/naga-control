@@ -83,7 +83,9 @@ class HardwareState:
     scroll_mode: HardwareScrollMode | None = None
     scroll_mode_options: tuple[HardwareScrollMode, ...] = ()
     scroll_acceleration: bool | None = None
+    scroll_acceleration_level: int | None = None
     scroll_smart_reel: bool | None = None
+    scroll_smart_reel_level: int | None = None
     poll_rate: int | None = None
     battery_percent: float | None = None
     charging: bool | None = None
@@ -105,7 +107,9 @@ class HardwareState:
                     self.max_dpi,
                     self.scroll_mode,
                     self.scroll_acceleration,
+                    self.scroll_acceleration_level,
                     self.scroll_smart_reel,
+                    self.scroll_smart_reel_level,
                 )
             )
             or self.dpi_stages
@@ -133,6 +137,9 @@ def _validate_available_state(state: HardwareState) -> None:
         raise ValueError("scroll_mode_options must not contain duplicates")
     if type(state.scroll_acceleration) is not bool or type(state.scroll_smart_reel) is not bool:
         raise ValueError("scroll feature values must be booleans")
+    for level in (state.scroll_acceleration_level, state.scroll_smart_reel_level):
+        if type(level) is not int or not 0 <= level <= 4:
+            raise ValueError("scroll assist levels must be integers from 0 through 4")
 
 
 def _validate_dpi(value: int) -> None:

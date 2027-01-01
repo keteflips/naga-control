@@ -54,10 +54,15 @@ def test_scroll_page_loads_and_applies(qapp: QApplication) -> None:
 
     assert page.mode_box.currentText() == profile.scroll.mode
     assert page.acceleration_check.isChecked() == profile.scroll.acceleration
+    assert page.acceleration_level_spin.value() == profile.scroll.acceleration_level
+    assert page.smart_reel_level_spin.value() == profile.scroll.smart_reel_level
     assert not page.apply_button.isEnabled()
 
     page.mode_box.setCurrentText("free_spin")
+    page.acceleration_check.setChecked(True)
+    page.acceleration_level_spin.setValue(4)
     page.smart_reel_check.setChecked(True)
+    page.smart_reel_level_spin.setValue(1)
     assert page.apply_button.isEnabled()
 
     page.apply_button.click()
@@ -66,7 +71,10 @@ def test_scroll_page_loads_and_applies(qapp: QApplication) -> None:
     configuration = parse_toml(client.applied[0][1])
     active = configuration.profile(configuration.active_profile)
     assert active.scroll.mode == "free_spin"
+    assert active.scroll.acceleration
+    assert active.scroll.acceleration_level == 4
     assert active.scroll.smart_reel
+    assert active.scroll.smart_reel_level == 1
     assert page.status_label.text() == "applied"
 
 

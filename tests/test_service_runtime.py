@@ -200,18 +200,22 @@ async def test_calibration_rebuilds_passthrough_then_adopts_observed_settings() 
         scroll_mode="free_spin",
         scroll_mode_options=("tactile", "free_spin"),
         scroll_acceleration=False,
+        scroll_acceleration_level=4,
         scroll_smart_reel=True,
+        scroll_smart_reel_level=1,
     )
     assert await service.end_calibration() is False
 
     adopted = _active_profile(service.configuration_document())
     assert [(stage.x, stage.y) for stage in adopted.dpi.stages] == [(400, 400), (800, 800)]
     assert adopted.dpi.active_stage == 2
-    assert (adopted.scroll.mode, adopted.scroll.acceleration, adopted.scroll.smart_reel) == (
-        "free_spin",
-        False,
-        True,
-    )
+    assert (
+        adopted.scroll.mode,
+        adopted.scroll.acceleration,
+        adopted.scroll.acceleration_level,
+        adopted.scroll.smart_reel,
+        adopted.scroll.smart_reel_level,
+    ) == ("free_spin", False, 4, True, 1)
     assert service.configuration_revision() == 1
     saved = store.saved[-1]
     assert isinstance(saved, Configuration)

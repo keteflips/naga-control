@@ -34,7 +34,9 @@ def available() -> HardwareState:
         scroll_mode="tactile",
         scroll_mode_options=("tactile",),
         scroll_acceleration=False,
+        scroll_acceleration_level=2,
         scroll_smart_reel=False,
+        scroll_smart_reel_level=2,
     )
 
 

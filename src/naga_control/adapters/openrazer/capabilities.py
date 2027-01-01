@@ -32,7 +32,9 @@ def read_hardware_state(
     max_dpi = _read_max_dpi(client)
     mode, options = read_scroll_modes(client)
     acceleration = _read_bool(client, "scroll_acceleration")
+    acceleration_level = _read_level(client, "scroll_acceleration_level")
     smart_reel = _read_bool(client, "scroll_smart_reel")
+    smart_reel_level = _read_level(client, "scroll_smart_reel_level")
     return HardwareState(
         status="available",
         generation=generation,
@@ -44,7 +46,9 @@ def read_hardware_state(
         scroll_mode=mode,
         scroll_mode_options=options,
         scroll_acceleration=acceleration,
+        scroll_acceleration_level=acceleration_level,
         scroll_smart_reel=smart_reel,
+        scroll_smart_reel_level=smart_reel_level,
         poll_rate=_optional_int(client, "poll_rate"),
         battery_percent=_optional_battery(client),
         charging=_optional_bool(client, "is_charging"),
@@ -89,6 +93,13 @@ def _read_max_dpi(client: object) -> int:
 def _read_bool(client: object, name: str) -> bool:
     value = _property(client, name)
     if type(value) is not bool:
+        raise InvalidCapabilityResponseError
+    return value
+
+
+def _read_level(client: object, name: str) -> int:
+    value = _property(client, name)
+    if type(value) is not int or not 0 <= value <= 4:
         raise InvalidCapabilityResponseError
     return value
 

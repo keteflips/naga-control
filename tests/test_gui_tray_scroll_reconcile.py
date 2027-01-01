@@ -39,7 +39,9 @@ class ScrollClient(FakeClient):
             "observed": {
                 "scroll_mode": "tactile",
                 "scroll_acceleration": False,
+                "scroll_acceleration_level": 2,
                 "scroll_smart_reel": False,
+                "scroll_smart_reel_level": 2,
             },
         }
 
@@ -204,7 +206,9 @@ def test_success_refreshes_observed_and_profile_failures_on_finished_worker(
         client.snapshot["observed"] = {
             "scroll_mode": "free_spin",
             "scroll_acceleration": True,
+            "scroll_acceleration_level": 4,
             "scroll_smart_reel": True,
+            "scroll_smart_reel_level": 1,
         }
         client.snapshot["settings_failures"] = ["profile: device asleep", "dpi: timeout"]
         return revision
@@ -215,7 +219,10 @@ def test_success_refreshes_observed_and_profile_failures_on_finished_worker(
     assert len(client.applied) == 1
     assert tray.scroll_actions["precision_tactile"].isChecked()
     assert tray.observed_scroll_action.text() == "Observed mode: Free spin"
-    assert "acceleration on, Smart Reel on" in tray.observed_scroll_action.toolTip()
+    assert (
+        "acceleration on (level 4), Smart Reel on (level 1)"
+        in tray.observed_scroll_action.toolTip()
+    )
     assert tray.scroll_failure_action.isVisible()
     assert "profile: device asleep" in tray.scroll_failure_action.text()
     assert "dpi: timeout" not in tray.scroll_failure_action.text()
@@ -233,7 +240,10 @@ def test_non_available_snapshot_never_claims_observed_hardware(
     tray.scroll_menu.aboutToShow.emit()
     assert tray.scroll_actions["tactile"].isChecked()
     assert tray.observed_scroll_action.text() == "Observed mode: unknown"
-    assert "acceleration unknown, Smart Reel unknown" in tray.observed_scroll_action.toolTip()
+    assert (
+        "acceleration unknown (level unknown), Smart Reel unknown (level unknown)"
+        in tray.observed_scroll_action.toolTip()
+    )
     assert tray.scroll_failure_action.isVisible()
     assert status in tray.scroll_failure_action.text()
 

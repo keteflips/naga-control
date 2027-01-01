@@ -27,8 +27,14 @@ def effect_payloads(kind: str) -> tuple[bool, bool, bool]:
     return (False, False, False)
 
 
-def scroll_values(profile: Profile) -> tuple[ScrollMode, bool, bool]:
-    return (profile.scroll.mode, profile.scroll.acceleration, profile.scroll.smart_reel)
+def scroll_values(profile: Profile) -> tuple[ScrollMode, bool, bool, int, int]:
+    return (
+        profile.scroll.mode,
+        profile.scroll.acceleration,
+        profile.scroll.smart_reel,
+        profile.scroll.acceleration_level,
+        profile.scroll.smart_reel_level,
+    )
 
 
 def power_values(profile: Profile) -> tuple[int, int]:

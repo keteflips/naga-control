@@ -29,7 +29,7 @@ def _document() -> str:
     second = replace(
         profile,
         display_name="Second",
-        scroll=ScrollSettings("precision_tactile", True, True),
+        scroll=ScrollSettings("precision_tactile", True, True, 4, 1),
     )
     return dump_toml(
         replace(

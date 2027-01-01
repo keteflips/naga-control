@@ -10,6 +10,9 @@ from naga_control.domain.hardware import DeviceMode
 
 type PlateLayout = Literal[2, 6, 12]
 type ScrollMode = Literal["tactile", "free_spin", "precision_tactile"]
+
+SCROLL_ASSIST_MAX_LEVEL = 4
+DEFAULT_SCROLL_ASSIST_LEVEL = 2
 type CommonControlId = Literal[
     "dpi_up",
     "dpi_down",
@@ -119,12 +122,16 @@ class ScrollSettings:
     mode: ScrollMode
     acceleration: bool
     smart_reel: bool
+    acceleration_level: int = DEFAULT_SCROLL_ASSIST_LEVEL
+    smart_reel_level: int = DEFAULT_SCROLL_ASSIST_LEVEL
 
     def __post_init__(self) -> None:
         if self.mode not in {"tactile", "free_spin", "precision_tactile"}:
             raise ConfigValidationError("mode", "must be tactile, free_spin, or precision_tactile")
         _validate_bool(self.acceleration, "acceleration")
         _validate_bool(self.smart_reel, "smart_reel")
+        _validate_range(self.acceleration_level, "acceleration_level", 0, SCROLL_ASSIST_MAX_LEVEL)
+        _validate_range(self.smart_reel_level, "smart_reel_level", 0, SCROLL_ASSIST_MAX_LEVEL)
 
 
 type RgbColor = tuple[int, int, int]

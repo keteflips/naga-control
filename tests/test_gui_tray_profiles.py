@@ -60,7 +60,7 @@ def test_initial_offline_tray_has_no_profile_shortcuts(qapp: QApplication) -> No
         ServiceModel(),
         toggle_window=lambda: None,
         select_profile=lambda _id: None,
-        change_scroll=lambda _mode, _acceleration, _smart_reel: None,
+        change_scroll=lambda _mode, _acceleration, _smart_reel, _a_level, _r_level: None,
         quit_app=lambda: None,
     )
     assert tray.icon.contextMenu() is tray.menu
@@ -113,7 +113,7 @@ def test_tray_owns_persistent_grouped_menu_and_show_quit_actions(
         widget.model,
         toggle_window=lambda: None,
         select_profile=lambda _id: None,
-        change_scroll=lambda _mode, _acceleration, _smart_reel: None,
+        change_scroll=lambda _mode, _acceleration, _smart_reel, _a_level, _r_level: None,
         quit_app=quit_app,
     )
     assert standalone.icon.contextMenu() is standalone.menu

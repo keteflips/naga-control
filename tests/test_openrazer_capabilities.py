@@ -32,7 +32,9 @@ _HEALTHY = HardwareState(
     scroll_mode="tactile",
     scroll_mode_options=("tactile", "free_spin", "precision_tactile"),
     scroll_acceleration=True,
+    scroll_acceleration_level=2,
     scroll_smart_reel=False,
+    scroll_smart_reel_level=2,
     poll_rate=1000,
     battery_percent=88.0,
     charging=False,
@@ -254,7 +256,15 @@ def test_later_healthy_rescan_recovers_each_optional_value(
         pytest.param("_scroll_mode_options", ("unknown",), id="options-unknown"),
         pytest.param("_scroll_mode_options", (1, 2), id="current-mode-not-supported"),
         pytest.param("_scroll_acceleration", 1, id="acceleration-not-bool"),
+        pytest.param("_scroll_acceleration_level", None, id="acceleration-level-null"),
+        pytest.param("_scroll_acceleration_level", True, id="acceleration-level-bool"),
+        pytest.param("_scroll_acceleration_level", -1, id="acceleration-level-negative"),
+        pytest.param("_scroll_acceleration_level", 5, id="acceleration-level-above-range"),
         pytest.param("_scroll_smart_reel", None, id="smart-reel-null"),
+        pytest.param("_scroll_smart_reel_level", None, id="smart-reel-level-null"),
+        pytest.param("_scroll_smart_reel_level", True, id="smart-reel-level-bool"),
+        pytest.param("_scroll_smart_reel_level", -1, id="smart-reel-level-negative"),
+        pytest.param("_scroll_smart_reel_level", 5, id="smart-reel-level-above-range"),
     ],
 )
 def test_malformed_required_replies_report_parse_error_and_clear_previous_state(
@@ -283,7 +293,9 @@ def test_malformed_required_replies_report_parse_error_and_clear_previous_state(
         "scroll_mode",
         "scroll_mode_options",
         "scroll_acceleration",
+        "scroll_acceleration_level",
         "scroll_smart_reel",
+        "scroll_smart_reel_level",
     ],
 )
 def test_missing_required_property_is_unsupported_not_a_parse_error(attribute: str) -> None:

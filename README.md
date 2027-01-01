@@ -8,8 +8,13 @@ remapping. It is not a generic Razer frontend.
 This is a fork of the original
 [Naga Control](https://github.com/Rainexn0b/naga-control) repository, built for
 my own Razer Naga V3 Pro on Linux. I needed some improvements and additional
-features, so I did a bit of vibecoding to add them—hopefully they are useful to
+features, so I did a bit of vibecoding to add them; hopefully they are useful to
 others too. Bug reports, feedback, and contributions are welcome.
+
+Hardware support in this fork requires the companion modified OpenRazer fork:
+[keteflips/openrazer](https://github.com/keteflips/openrazer), branch
+`scroll-level-controls`. It adds the scroll acceleration and Smart Reel level
+controls used by this version.
 
 ![Settings tab with DPI stages, polling rate, scroll behavior, and lighting](assets/screenshots/Settings.png)
 
@@ -28,8 +33,8 @@ others too. Bug reports, feedback, and contributions are welcome.
   plate selection.
 - Hold-to-repeat actions: keep a mapped button pressed to repeat a key or key
   combination at an adjustable interval.
-- DPI stages (F13/F14 stage up/down), polling rate, scroll modes, and power
-  settings via OpenRazer.
+- DPI stages (F13/F14 stage up/down), polling rate, scroll modes, five-level
+  scroll acceleration and Smart Reel sensitivity, and power settings via OpenRazer.
 - Per-zone lighting for the thumb grid, logo, and scroll wheel, exposing only
   supported effects.
 - Application (software) profiles with manual selection; mappings keep working

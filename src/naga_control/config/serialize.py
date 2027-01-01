@@ -55,7 +55,9 @@ def _profile_data(profile: Profile) -> dict[str, object]:
         "scroll": {
             "mode": profile.scroll.mode,
             "acceleration": profile.scroll.acceleration,
+            "acceleration_level": profile.scroll.acceleration_level,
             "smart_reel": profile.scroll.smart_reel,
+            "smart_reel_level": profile.scroll.smart_reel_level,
         },
         "lighting": {
             "thumb_grid": _zone_data(profile.lighting.thumb_grid),

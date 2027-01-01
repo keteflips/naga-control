@@ -19,7 +19,7 @@ def edited(profile: Profile) -> Profile:
     return replace(
         profile,
         dpi=DpiSettings((DpiStage(2350, 2450), *profile.dpi.stages[1:]), 2),
-        scroll=ScrollSettings("precision_tactile", True, True),
+        scroll=ScrollSettings("precision_tactile", True, True, 3, 4),
         lighting=LightingSettings(
             thumb_grid=LightingZone(31, LightingEffect("static", (12, 34, 56))),
             logo=LightingZone(42, LightingEffect("reactive", (65, 43, 21), speed=3)),
@@ -35,7 +35,9 @@ def edit_all(page: MouseSettingsPage) -> None:
     page.dpi.active_box.setCurrentIndex(1)
     page.scroll_section.mode_box.setCurrentText("precision_tactile")
     page.scroll_section.acceleration_check.setChecked(True)
+    page.scroll_section.acceleration_level_spin.setValue(3)
     page.scroll_section.smart_reel_check.setChecked(True)
+    page.scroll_section.smart_reel_level_spin.setValue(4)
     for row, brightness, kind, color in zip(
         page.lighting.rows,
         (31, 42, 53),
@@ -58,7 +60,9 @@ def assert_values(page: MouseSettingsPage, profile: Profile) -> None:
     assert page.dpi.active_box.currentIndex() + 1 == profile.dpi.active_stage
     assert page.scroll_section.mode_box.currentText() == profile.scroll.mode
     assert page.scroll_section.acceleration_check.isChecked() == profile.scroll.acceleration
+    assert page.scroll_section.acceleration_level_spin.value() == profile.scroll.acceleration_level
     assert page.scroll_section.smart_reel_check.isChecked() == profile.scroll.smart_reel
+    assert page.scroll_section.smart_reel_level_spin.value() == profile.scroll.smart_reel_level
     assert page.poll_rate_box.currentData() == profile.poll_rate
     for row in page.lighting.rows:
         zone = cast(LightingZone, getattr(profile.lighting, row.zone))
